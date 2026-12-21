@@ -1,0 +1,66 @@
+name: Import EpPROEKT to repository
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-site.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore verified original capture
+        uses: actions/download-artifact@v4
+        with:
+          name: epproekt-public-snapshot
+          run-id: 50814491451
+          github-token: ${{ github.token }}
+          path: capture
+      - name: Recover dynamically loaded images
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in 3.webp 4.webp 5.webp cab09.webp cab11.webp cab12.webp cab13.webp cab14.webp bogie.jpg; do
+            curl --fail --location --retry 2 --max-time 60 "https://epproekt.mossyheath128.chatgpt.site/$file" --output "capture/$file"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('capture')
+          for file in ['2.webp','3.webp','4.webp','5.webp','cab09.webp','cab11.webp','cab12.webp','cab13.webp','cab14.webp','bogie.jpg']:
+              b = (root / file).read_bytes()
+              if file.endswith('.webp'):
+                  assert b[:4] == b'RIFF' and b[8:12] == b'WEBP', f'Invalid WebP: {file}'
+              else:
+                  assert b[:3] == b'\xff\xd8\xff', f'Invalid JPEG: {file}'
+          p = root / 'index.html'
+          s = p.read_text(encoding='utf-8')
+          s = re.sub(r'<script\b[^>]*>(?:(?!</script>).)*__CF\$cv\$params(?:(?!</script>).)*</script>', '', s, flags=re.S)
+          assert '/cdn-cgi/challenge-platform' not in s
+          p.write_text(s, encoding='utf-8')
+          p = root / 'data.js'
+          s = p.read_text(encoding='utf-8')
+          s = re.sub(r'/images/ep2d/img_00([2345])%20copy\.webp', r'\1.webp', s)
+          p.write_text(s, encoding='utf-8')
+          for filename in ['index.html','style.css','welcome.js','data.js','ui.js','three.min.js','materials.js','console.js','details.js','raster.js','guide.js','model.js']:
+              assert (root / filename).stat().st_size > 0, filename
+          PY
+          for file in capture/*.js; do node --check "$file"; done
+      - name: Commit website files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp capture/*.js capture/*.css capture/index.html capture/*.webp capture/*.jpg .
+          rm -rf capture
+          touch .nojekyll
+          git add -- *.js *.css index.html *.webp *.jpg .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Import original EpPROEKT site and local assets"
+            git push origin HEAD:main
+          fi
