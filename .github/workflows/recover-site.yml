@@ -1,0 +1,25 @@
+name: Recover published EpPROEKT
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p capture
+          wget --mirror --no-parent --page-requisites --convert-links --adjust-extension --no-host-directories --directory-prefix=capture --timeout=30 --tries=2 https://epproekt.mossyheath128.chatgpt.site/
+          test -s capture/index.html
+          grep -Eiq 'EpPROEKT|ЭП2Д|ЭП2ДМ' capture/index.html || { echo "Expected site content was not identified; review the source availability."; exit 1; }
+          du -sh capture
+      - name: Save snapshot for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: epproekt-public-snapshot
+          path: capture/
+          if-no-files-found: error
