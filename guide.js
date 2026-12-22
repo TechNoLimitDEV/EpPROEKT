@@ -1,4 +1,6 @@
 const explanations={
+'Пульт помощника':'Рабочее место помощника расположено слева. Здесь видны экраны и рукоятка на столешнице.',
+'Кресло помощника':'Левое кресло стоит напротив пульта помощника машиниста.',
 'Ключ и замок':'Замок служит для включения органов управления пульта в рабочей кабине.',
 'Сигнальные приборы у стекла':'Установлены над панелью в поле зрения машиниста. Маркировку этих приборов по фото определить нельзя.',
 'Левая кнопочная панель':'Утопленная кнопка расположена у края столешницы. Её назначение по фотографии не подтверждено.',
@@ -44,10 +46,11 @@ function guideStart(){
  keyParts=isED?(rear?rearMarks:deskMarks):epMarks
  positions=isED?(rear?rearShots:deskShots):epShots
  cabPhotos=isED?(rear?['-rear']:['-wide','-desk','-dark']):shots
+ $('#driver').hidden=!isED||current!==7
  $('#reverse').hidden=!isED||!guided()
  $('#reverse').textContent=rear?'← К пульту машиниста':'Задний блок тумблеров →'
- $('#reverse').onclick=()=>{const photo=!$('#reference').hidden;openUnit(rear?7:13);if(photo)$('#original').click()}
- if(isED)$('#help .note').textContent='Учебная реконструкция по фотографиям разных кабин. Показания приборов условны. Подписи отдельных цепей на заднем щите неразборчивы.'
+ $('#reverse').onclick=()=>{const photo=!$('#reference').hidden;openUnit(rear?7:13,()=>{if(photo)$('#original').click()})}
+ if(isED)$('#help .note').textContent='Основа пульта — 3D-модель ЭД4М-0431. Приборы и задний щит воссозданы по фотографиям разных кабин. Показания приборов условны. Подписи отдельных цепей на заднем щите неразборчивы.'
  if(guided())$('#reference img').src='cab'+cabPhotos[0]+'.webp'
  $('#panel').textContent=rear?'3D-щит':'3D-пульт'
  $('#reference img').alt=units[current].name
@@ -71,10 +74,13 @@ function choose(index){
 function locate(){
  let k=keyParts.find(p=>p[0]===chosen);if(!k)return
  dashboard()
+ if(isED&&current===7){
+  root.rotation.set(.49,chosen==='Манометры'?.8:.1,0,'XYZ')
+ }
  let group=groups.find(g=>g.name===chosen)
  let center=new T.Vector3(...k[2]).add(group.position).applyQuaternion(root.quaternion)
  root.position.copy(center).negate()
- magnify=4;size()
+ magnify=isED&&current===7?4.8:4;size()
 }
 function placeMarks(){
  if(!guided())return

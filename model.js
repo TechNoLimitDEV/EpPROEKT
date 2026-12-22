@@ -80,7 +80,8 @@ $('#all').onclick=()=>{$('#reference').hidden=true;$('#original').textContent='�
 let current=0,magnify=1,loop=0,base,spread=0,idleTimer
 function size(){
 let w=view.clientWidth,h=view.clientHeight;if(!w||!h||!span)return
-let r=w/h,k=span/2*Math.max(1,1/r)/magnify
+let r=w/h,fit=isED&&current===0?Math.max(.58,1/r):isED&&current===7?Math.max(.805,.87/r):Math.max(1,1/r)
+let k=span/2*fit/magnify
 Object.assign(camera,{left:-k*r,right:k*r,top:k,bottom:-k});camera.updateProjectionMatrix();dirty=true
 }
 function resolution(big){
@@ -90,28 +91,45 @@ if(canvas.width!==w||canvas.height!==h){if(render)render.setSize(w,h,false);else
 new ResizeObserver(size).observe(view)
 function home(){
 $('#reference').hidden=true;$('#original').textContent='Фото';
-root.rotation.set(guided()?.29:.285,guided()?.24:current<3?.69:-.42,0,'YXZ');magnify=1;root.position.set(0,0,0);size()
+root.rotation.set(guided()?.29:.285,guided()?.24:current<3?.69:-.42,0,'YXZ');magnify=1;root.position.set(0,0,0);if(isED&&current===0)root.rotation.set(.329,.673,0,'XYZ');size()
 }
-function openUnit(i){
+function openUnit(i,after){
+ if(isED&&(i===0||i===7)&&!trainAsset){
+  const wait=$('#wait431')
+  $('#waitTitle').textContent='Загружаем ЭД4М-0431…'
+  $('#retry431').hidden=true
+  if(!wait.open)wait.showModal()
+  $('#retry431').onclick=()=>openUnit(i,after)
+  return fetch431().then(()=>{
+   if(wait.open){wait.close();openUnit(i,after)}
+  },error=>{
+   console.error(error)
+   $('#waitTitle').textContent='Не удалось загрузить ЭД4М-0431. Проверьте подключение к сети.'
+   $('#retry431').hidden=false
+  })
+ }
 current=i;clearTimeout(idleTimer);cancelAnimationFrame(loop)
 root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});root.clear();groups=[]
-if(isED&&i<3)edCar(i)
+if(isED&&i===0)placeAsset(false)
+else if(isED&&i<3)edCar(i)
 else if(isED&&i===7)edDesk()
 else if(i===13)edRear()
 else{make(i);refine(i)}
 base=[10.4,9.7,9.7,6.6,6.6,9,6.95,8.35,7.3,5.6,6.2,5.6,5.6,5.8][i]
-if(isED&&i<3)base=11.6
+if(isED&&i<3)base=i===0?10.45:11.6
 span=base;spread=0
-$('#sketchLink').hidden=!isED||i!==0;$('#noGL').hidden=!!render
+$('#enterCab').hidden=!isED||![0,7].includes(i)
+$('#enterCab').textContent=i===0?'В кабину машиниста →':'← К вагону ЭД4М-0431'
+$('#enterCab').onclick=()=>openUnit(i===0?7:0)
 $('#unit').textContent=units[i].name;$('#desc').textContent=units[i].text
 $('#number').textContent=series+' · 3D · Деталей: '+groups.length
 $('#panel').hidden=!guided();$('#original').hidden=!(guided()||i===5&&!isED);$('#reference').hidden=true
 $('#original').textContent='Фото';if(i===5&&!isED)$('#reference img').src='bogie.jpg'
 $('#credit').hidden=i!==5
-if(!dialog.open)dialog.showModal();guideStart();dialog.scrollTop=0;$('aside').scrollTop=0;home();if(guided()){dashboard();$('#marks').setAttribute('aria-pressed','true')}refresh();loop=requestAnimationFrame(draw)
+if(!dialog.open)dialog.showModal();guideStart();dialog.scrollTop=0;$('aside').scrollTop=0;home();if(guided()){dashboard();$('#marks').setAttribute('aria-pressed','true')}refresh();loop=requestAnimationFrame(draw);after?.()
 }
 $('#original').onclick=()=>{let el=$('#reference');el.hidden=!el.hidden;$('#original').textContent=el.hidden?'Фото':'В 3D';placeMarks()}
-function scaleModel(dir){if(!$('#reference').hidden){$('#reference').hidden=true;$('#original').textContent='Фото'}magnify=Math.min(4,Math.max(.5,magnify*dir));size()}
+function scaleModel(dir){if(!$('#reference').hidden){$('#reference').hidden=true;$('#original').textContent='Фото'}magnify=Math.min(isED?6:4,Math.max(.5,magnify*dir));size()}
 canvas.onwheel=e=>{e.preventDefault();scaleModel(e.deltaY<0?1.12:1/1.12)}
 $('#export').onclick=()=>{
 if(!$('#reference').hidden){$('#reference').hidden=true;$('#original').textContent='Фото';placeMarks()}
@@ -145,16 +163,23 @@ if(render)paint(true);else{paint(false);idleTimer=setTimeout(()=>{if(dialog.open
 loop=requestAnimationFrame(draw)}
 
 canvas.oncontextmenu=e=>e.preventDefault()
+function driverView(){
+ dashboard()
+ root.rotation.set(.54,.096,0,'XYZ')
+ root.position.copy(new T.Vector3(1.37,.23,.381).applyQuaternion(root.quaternion)).negate()
+ magnify=Math.min(2.84,2.14*Math.max(1,view.clientWidth/view.clientHeight))
+ size()
+}
 function dashboard(){
 $('#reference').hidden=true;$('#original').textContent='Фото';if(current===13){
  root.rotation.set(0,0,0);magnify=1;root.position.set(0,0,0)
 }else if(isED){
- root.rotation.set(.46,-.17,0,'XYZ');magnify=1.23;root.position.set(0,.62,0)
+ root.rotation.set(.49,-.16,0,'XYZ');magnify=1.06;root.position.set(.13,.44,0)
 }else{
  root.rotation.set(.407,-.27,-.036,'XYZ');magnify=1.52;root.position.set(0,-.045,0)
 }
 size()
 }
 
-for(let code of isED?['-desk','-wide']:['11','12','13','14'])loadCabTexture(code)
+if(!isED)for(const code of ['11','12','13','14'])loadCabTexture(code)
 

@@ -23,10 +23,10 @@ units[7].text='Изучите пульт в 3D или сравните его с
 
 }
 const points=isED?[
- [[16,40,7],[9,75,8],[24,64,10],[47,73,5],[54,41,9],[73,26,12],[88,39,0]],
- [[22,27,7],[12,73,8],[32,53,10],[55,78,5],[66,45,9],[83,35,12]],
- [[16,22,7],[24,42,5],[44,46,12],[60,71,9],[78,80,11],[61,32,0]],
- [[83,46,7],[92,73,8],[79,62,10],[60,76,5],[51,44,9],[28,35,12],[8,32,0]]
+ [[16,44,7],[12,76,8],[24,64,10],[45,74,0],[56,46,9],[75,34,12]],
+ [[21,34,7],[17,75,8],[35,54,10],[54,79,0],[67,52,9],[85,44,12]],
+ [[13,23,9],[31,42,12],[51,42,0],[68,70,9],[88,79,11]],
+ [[84,54,7],[89,82,8],[78,70,10],[59,77,0],[48,53,9],[28,39,12]]
 ]:[
  [[22,35,7],[15,75,8],[34,66,10],[55,80,5],[70,48,9],[82,24,3],[90,47,12]],
  [[22,42,7],[14,77,8],[31,66,10],[51,83,5],[68,59,9],[80,42,3],[90,61,12]],
@@ -91,17 +91,7 @@ document.addEventListener('keydown',e=>{
  }
  if(['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))
 })
-const sketch=$('#sketch')
-$('#main3d').onclick=()=>{
- if(!isED||!render)return openUnit(0)
- showSketch()
-}
-function showSketch(){
- sketch.showModal()
- sketch.querySelector('iframe').src='https://sketchfab.com/models/43c433d5c9df4b6fb6432ded7e4792a2/embed?autostart=1'
-}
-sketch.onclose=()=>sketch.querySelector('iframe').removeAttribute('src')
-$('#local').onclick=()=>{sketch.close();openUnit(0)}
+$('#main3d').onclick=()=>openUnit(0)
 const quick=isED?[[7,'Кабина машиниста','cab-wide.webp'],[13,'Задний блок тумблеров','cab-rear.webp'],[5,'Моторная тележка','truck.webp']]:
  [[7,'Кабина машиниста','cab11.webp'],[5,'Моторная тележка','truck.webp'],[3,'Токоприёмник','pantograph.webp']]
 $('#quick').innerHTML=quick.map(([id,name,src])=>'<button class="glass" onclick="openUnit('+id+')"><img class="'+(id===7||id===13?'snapshot':'')+'" src="'+src+'" alt=""><span><small>'+icon(cube)+' 3D</small>'+name+'</span>'+icon('M6 18 18 6M6 6h12v12')+'</button>').join('')

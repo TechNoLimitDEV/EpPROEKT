@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EpPROEKT — устройство электропоездов ЭП2Д и ЭД4М</title>
 <meta name="theme-color" content="#e1efff">
-<link rel="stylesheet" href="style.css?v=ed4m2">
+<link rel="stylesheet" href="style.css?v=ed431r1">
 </head><body>
 <div class="sky" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="clearPaper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -18 -18 -18 52.1 0"/></filter></defs></svg>
@@ -88,27 +88,24 @@
 <footer><div class="foot"><a href="https://donatepay.ru/don/1546672" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z"/></svg>Поддержать разработчиков</a><button id="replay">Заставка проекта ↗</button></div>
 EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
 <a id="epSource" href="https://ep2d-interactive-3d-ezt3.bolt.host/">Источник фотографий и учебных материалов ↗</a>
-<span id="edSource" hidden>Фотографии кабины из материалов проекта · 3DFAB.RU · Dessving</span>
+<span id="edSource" hidden>Фотографии кабины из материалов проекта · 3DFAB.RU · Dessving<br>Модель <a href="https://sketchfab.com/3d-models/4-0431-43c433d5c9df4b6fb6432ded7e4792a2" target="_blank" rel="noopener">ЭД4М-0431 ↗</a> · <a href="https://sketchfab.com/tnikita" target="_blank" rel="noopener">Ford mondeo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Для сайта подготовлены текстуры, разборка вагона и детализация пульта.</span>
 <p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></footer></main>
 <dialog id="unitDialog" aria-labelledby="unit"><button id="close" aria-label="Закрыть">×</button><div class="inside"><div id="scene"><span>Перетащите для вращения · Нажмите на деталь</span><div id="reference" hidden><img alt="Фотография реального узла"><div id="angles"><button onclick="photoStep(-1)" aria-label="Предыдущий ракурс">‹</button><strong id="angle">1 / 5</strong><button onclick="photoStep(1)" aria-label="Следующий ракурс">›</button></div><a id="credit" href="https://commons.wikimedia.org/wiki/File:EP2D-0002_side_and_motor_bogie.jpg" target="_blank" rel="noopener">© Трансмашхолдинг · Андрей Замахин ↗</a></div>
-<div id="pins3d"></div><button id="marks" aria-pressed="true" hidden>Метки</button><div id="controls"><button id="panel" onclick="dashboard()">3D-пульт</button><button id="original">Фото</button><button aria-label="Уменьшить модель" onclick="scaleModel(.8)">−</button><button aria-label="Увеличить модель" onclick="scaleModel(1.25)">+</button><button onclick="home()">Сброс</button><button id="export" title="Сохранить ракурс 2048 × 2048">↓ PNG</button></div></div><aside><small id="number"></small><h2 id="unit"></h2><p id="desc"></p><div id="sketchLink" hidden><button onclick="dialog.close();showSketch()">Модель ЭД4М-0431 в Sketchfab ↗</button><p class="note" id="noGL" hidden>WebGL недоступен. Здесь открыта учебная схема. Для модели Sketchfab нужен браузер с WebGL.</p></div><button id="reverse" hidden></button><div id="help" hidden><div id="choices"></div><div class="explanation" aria-live="polite"><h3 id="partTitle"></h3><p id="explain"></p><button id="focusPart" onclick="locate()">Рассмотреть в 3D ↗</button></div><p class="note">Расположение манометров и показания стрелок условные. <a target="_blank" rel="noopener" href="https://scbist.com/xx2/51958-09-2018-pnevmaticheskoe-tormoznoe-oborudovanie-elektropoezda-ep2d.html">Описание тормозного оборудования ↗</a></p></div><button id="all"></button><div id="list"></div><p class="note">Визуальная реконструкция. Размеры и скрытые элементы приблизительны.</p><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></aside></div></dialog>
+<div id="pins3d"></div><button id="marks" aria-pressed="true" hidden>Метки</button><div id="controls"><button id="panel" onclick="dashboard()">3D-пульт</button><button id="original">Фото</button><button aria-label="Уменьшить модель" onclick="scaleModel(.8)">−</button><button aria-label="Увеличить модель" onclick="scaleModel(1.25)">+</button><button onclick="home()">Сброс</button><button id="export" title="Сохранить ракурс 2048 × 2048">↓ PNG</button></div></div><aside><small id="number"></small><h2 id="unit"></h2><p id="desc"></p><button id="enterCab" hidden></button><button id="driver" onclick="driverView()" hidden>С места машиниста ↗</button><button id="reverse" hidden></button><div id="help" hidden><div id="choices"></div><div class="explanation" aria-live="polite"><h3 id="partTitle"></h3><p id="explain"></p><button id="focusPart" onclick="locate()">Рассмотреть в 3D ↗</button></div><p class="note">Расположение манометров и показания стрелок условные. <a target="_blank" rel="noopener" href="https://scbist.com/xx2/51958-09-2018-pnevmaticheskoe-tormoznoe-oborudovanie-elektropoezda-ep2d.html">Описание тормозного оборудования ↗</a></p></div><button id="all"></button><div id="list"></div><p class="note">Визуальная реконструкция. Размеры и скрытые элементы приблизительны.</p><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></aside></div></dialog>
 
-<dialog id="sketch" aria-label="ЭД4М-0431 в Sketchfab">
-<div><strong>ЭД4М-0431</strong><button aria-label="Закрыть модель" class="round" onclick="this.closest('dialog').close()">×</button></div>
-<iframe title="поезд РЖД ЭД4М-0431" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
-<div><span><a href="https://sketchfab.com/3d-models/4-0431-43c433d5c9df4b6fb6432ded7e4792a2" target="_blank" rel="noopener">Sketchfab ↗</a> · <a href="https://sketchfab.com/tnikita" target="_blank" rel="noopener">Ford mondeo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><button id="local">Разобрать вагон в 3D →</button></div>
-</dialog>
-<script src="welcome.js?v=ed4m2"></script>
-<script src="data.js?v=ed4m2"></script>
-<script src="ed-data.js?v=ed4m2"></script>
-<script src="ui.js?v=ed4m2"></script>
-<script src="three.min.js?v=ed4m2"></script>
-<script src="materials.js?v=ed4m2"></script>
-<script src="console.js?v=ed4m2"></script>
-<script src="details.js?v=ed4m2"></script>
-<script src="raster.js?v=ed4m2"></script>
-<script src="ed-model.js?v=ed4m2"></script>
-<script src="ed-cab.js?v=ed4m2"></script>
-<script src="guide.js?v=ed4m2"></script>
-<script src="model.js?v=ed4m2"></script>
+<dialog id="wait431" aria-labelledby="waitTitle"><strong id="waitTitle" role="status">Загружаем ЭД4М-0431…</strong><button id="retry431" hidden>Повторить</button><button onclick="this.closest('dialog').close()">Закрыть</button></dialog>
+<script src="welcome.js?v=ed431r1"></script>
+<script src="data.js?v=ed431r1"></script>
+<script src="ed-data.js?v=ed431r1"></script>
+<script src="ui.js?v=ed431r1"></script>
+<script src="three.min.js?v=ed431r1"></script>
+<script src="materials.js?v=ed431r1"></script>
+<script src="console.js?v=ed431r1"></script>
+<script src="details.js?v=ed431r1"></script>
+<script src="raster.js?v=ed431r1"></script>
+<script src="ed431.js?v=ed431r1"></script>
+<script src="ed-model.js?v=ed431r1"></script>
+<script src="ed-cab.js?v=ed431r1"></script>
+<script src="guide.js?v=ed431r1"></script>
+<script src="model.js?v=ed431r1"></script>
 </body></html>

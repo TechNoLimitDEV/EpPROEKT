@@ -263,8 +263,8 @@ dialog::backdrop{background:#102f564f;backdrop-filter:blur(12px)}
 #close:hover{background:#c9e6ff}
 #scene{background:radial-gradient(white,#d9eaff)}
 aside{background:#f6fbffbd;scrollbar-color:#b4cde8 transparent}
-aside b,#focusPart,.cabRow button:last-child,#list .cabRow button:first-child:hover,#reverse,#local,#sketch a{color:var(--blue)}
-#reverse{margin-top:11px;font-size:14px;font-weight:650}
+aside b,#focusPart,.cabRow button:last-child,#list .cabRow button:first-child:hover,#reverse,#enterCab,#edSource a{color:var(--blue)}
+#reverse,#enterCab{display:block;margin-top:11px;font-size:14px;font-weight:650}
 #list button{border-color:var(--hair)}
 #list button:hover,#choices button,#marks{background:#e2eeff;color:var(--ink)}
 #list button:hover b{color:var(--blue)}
@@ -274,16 +274,11 @@ aside b,#focusPart,.cabRow button:last-child,#list .cabRow button:first-child:ho
 #controls,#angles{background:#193151de;backdrop-filter:blur(14px);border:1px solid #ffffff94}
 #scene:has(#reference:not([hidden])) #angles{z-index:5}
 #scene.driving>span{display:none}
-#sketch{width:min(1200px,96vw)}
-#sketch>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 20px;font-size:14px}
-#sketch strong,#sketch .round{font-size:22px}
-#sketch iframe{display:block;width:100%;height:65dvh;border:none}
 .logotype{color:white}.logotype b{color:#3ccfff}#skipIntro{color:white}
 @media(max-width:760px){
  #controls{max-width:calc(100% - 51px);flex-wrap:wrap;justify-content:center}
  #angles{bottom:6px;gap:5px}
  .intro p br{display:none}
- #sketch iframe{height:56dvh}
 }
 @media(max-height:500px) and (orientation:landscape){
  .inside{grid-template-columns:55% 45%;grid-template-rows:1fr}
@@ -319,5 +314,11 @@ aside b,#focusPart,.cabRow button:last-child,#list .cabRow button:first-child:ho
  .glass{--glint:radial-gradient(340px circle at var(--light-x,-400px) var(--light-y,-400px),#ffffff68,transparent)}
  #gallery:hover{background-image:var(--glint),radial-gradient(ellipse at 52% 42%,#fffffffa 0%,#ecf7ff8f 53%,transparent 76%),linear-gradient(116deg,#ffffffb5,#f4fbff7a 50%,#ebf3ff68)}
 }
-#sketchLink button{color:var(--blue);font-size:14px;font-weight:650;margin-top:12px}
 @media(min-width:391px) and (max-width:430px){#dots{gap:4px}#dots button{width:10.45vw}}
+#wait431{width:min(390px,90vw);padding:26px}
+#wait431 strong{display:block;margin-bottom:20px}
+#wait431 button{color:var(--blue);margin-right:20px}
+#edSource{line-height:1.75}
+
+#driver{margin-top:13px;border:1px solid #126bef44;border-radius:20px;padding:8px 14px;font-size:14px;color:#085dcc;background:#fffb;font-weight:650}
+#driver:hover{background:#126bef;color:white}
