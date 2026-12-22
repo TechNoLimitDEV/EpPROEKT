@@ -1,8 +1,12 @@
 const $=s=>document.querySelector(s), icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>',plus='M5 12h14M12 5v14',cube='M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5l10 5.6 10-5.6M12 13v10',audioPath='M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',lens='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6'
-const isED=new URLSearchParams(location.search).get('train')?.toLowerCase()==='ed4m'
+const params=new URLSearchParams(location.search)
+const isED=params.get('train')?.toLowerCase()!=='ep2d'
+if(isED)$('#seriesLabel').textContent='Электропоезд № 0431'
+$('#cabShortcut').hidden=!isED
+$('#cabShortcut').onclick=()=>openUnit(7)
 const series=isED?'ЭД4М':'ЭП2Д'
 const [photos,facts,units,spec,book]=isED?edData:epData
-document.title=series+' · EpPROEKT — устройство электропоезда'
+document.title=(isED?'ЭД4М-0431':series)+' · EpPROEKT — устройство электропоезда'
 document.body.classList.toggle('ed',isED)
 document.querySelectorAll('.series').forEach(el=>el.textContent=series)
 $(isED?'#ed':'#ep').setAttribute('aria-current','page')
@@ -110,9 +114,9 @@ $('#search').oninput=e=>{
 function news(open){
  $('#news').hidden=!open
  $('#bell').setAttribute('aria-expanded',String(open))
- if(open){savePref('seen-ed4m',true);$('#bell').classList.remove('unread')}
+ if(open){savePref('seen-ed4m-0431-r2',true);$('#bell').classList.remove('unread')}
 }
-$('#bell').classList.toggle('unread',!readPref('seen-ed4m'))
+$('#bell').classList.toggle('unread',!readPref('seen-ed4m-0431-r2'))
 $('#bell').onclick=()=>news($('#news').hidden)
 $('#dismiss').onclick=()=>{news(false);$('#bell').focus()}
 document.addEventListener('click',e=>{if(!e.target.closest('#news,#bell'))news(false)})

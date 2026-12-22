@@ -16,20 +16,26 @@ const cabParts={
  mate:['Кресло помощника',-1.7,-.3,1.79],pilot:['Кресло машиниста',1.37,-.31,1.98],
  valve:['Кран машиниста',1.86,.24,1.54]
 }
-let trainAsset,loading431
-async function trainMesh(){
- const response=await fetch('train0431/mesh.bin')
+// A direct visit to the cab only needs the six interior groups and their atlas.
+const cabSections=trainSections.filter(([id])=>cabParts[id])
+const file431=name=>'train0431/'+name+'?v=431r2'
+let trainAsset,cabAsset,loading431,loadingCab,atlas431
+async function trainMesh(cab=false){
+ const compressed=!cab&&typeof DecompressionStream==='function'
+ const path=cab?'cab.bin':compressed?'mesh.bin':'mesh-raw.bin'
+ const response=await fetch(file431(path))
  if(!response.ok)throw Error(response.statusText)
  const bytes=await response.arrayBuffer()
- const raw=new Uint8Array(bytes)[0]===31
+ const raw=compressed&&new Uint8Array(bytes)[0]===31
   ?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   :bytes
- if(raw.byteLength!==trainSections.reduce((s,[,,n])=>s+n*10,0))throw Error('Неполная модель')
- return new Int16Array(raw)
+ const sections=cab?cabSections:trainSections
+ if(raw.byteLength!==sections.reduce((s,[,,n])=>s+n*10,0))throw Error('Неполная модель')
+ return {data:new Int16Array(raw),sections}
 }
 async function trainTexture(i){
  const image=new Image()
- image.src='train0431/'+i+'.webp'
+ image.src=file431(i+'.webp')
  await image.decode()
  if(render)return image
  const c=document.createElement('canvas'),g=c.getContext('2d')
@@ -37,17 +43,26 @@ async function trainTexture(i){
  g.drawImage(image,0,0)
  return g.getImageData(0,0,c.width,c.height)
 }
-function fetch431(){
- if(!loading431)loading431=Promise.all([trainMesh(),Promise.all(Array.from({length:12},(_,i)=>trainTexture(i)))])
- .then(([data,images])=>trainAsset={data,images}).catch(error=>{loading431=null;throw error})
+function fetch431(cab=false){
+ if(trainAsset)return Promise.resolve(trainAsset)
+ if(!atlas431)atlas431=trainTexture(0).catch(error=>{atlas431=null;throw error})
+ if(cab){
+  if(!loadingCab)loadingCab=Promise.all([trainMesh(true),atlas431])
+   .then(([mesh,atlas])=>cabAsset={...mesh,images:[atlas]})
+   .catch(error=>{loadingCab=null;throw error})
+  return loadingCab
+ }
+ if(!loading431)loading431=Promise.all([trainMesh(),Promise.all(Array.from({length:12},(_,i)=>i?trainTexture(i):atlas431))])
+  .then(([mesh,images])=>trainAsset={...mesh,images})
+  .catch(error=>{loading431=null;throw error})
  return loading431
 }
 function placeAsset(cab){
- const {data,images}=trainAsset,parts=cab?cabParts:carParts,textures=[]
+ const {data,images,sections}=trainAsset||cabAsset,parts=cab?cabParts:carParts,textures=[]
  for(const [key,def] of Object.entries(parts)){
   part(...def)
   let offset=0
-  for(const [id,index,count] of trainSections){
+  for(const [id,index,count] of sections){
    const start=offset
    offset+=count*5
    if((!cab&&cabParts[id]?'cab':id)!==key)continue

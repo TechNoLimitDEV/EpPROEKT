@@ -6,7 +6,7 @@ function loadCabTexture(code){
  let tmp=document.createElement('canvas');tmp.width=img.naturalWidth;tmp.height=img.naturalHeight
  let c=tmp.getContext('2d');c.drawImage(img,0,0)
  sources.set(code,c.getImageData(0,0,tmp.width,tmp.height))
- if(current===7&&dialog.open){
+ if(guided()&&dialog.open){
  for(const g of groups)for(const m of g.children)if(m.userData.sample?.code===code)mapInstrument(m)
  dirty=true
  }

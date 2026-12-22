@@ -322,3 +322,36 @@ aside b,#focusPart,.cabRow button:last-child,#list .cabRow button:first-child:ho
 
 #driver{margin-top:13px;border:1px solid #126bef44;border-radius:20px;padding:8px 14px;font-size:14px;color:#085dcc;background:#fffb;font-weight:650}
 #driver:hover{background:#126bef;color:white}
+
+/* Доступ к модели и пульту с первого экрана. */
+.launch{display:flex;align-items:center;gap:12px}
+#cabShortcut{pointer-events:auto;font-weight:650;font-size:16px;gap:9px;justify-content:center;line-height:1;height:51px;border-radius:26px;margin-top:26px;padding:0 20px;color:#0b58ca;border:1px solid #fff;box-shadow:inset 0 1px 3px #fff,0 4px 14px #2b66be21;background:linear-gradient(140deg,#ffffffda,#d1e8ff80);backdrop-filter:blur(15px)}
+#cabShortcut:hover,#cabShortcut:focus-visible{background:#fff;transform:translateY(-2px)}
+#news em{display:block;color:var(--muted);line-height:1.4;font-style:normal;font-size:13px;font-weight:400;margin-top:5px}
+#wait431{text-align:center}
+#wait431 img{display:block;max-width:100%;height:auto;margin:0 auto 13px}
+#wait431 button{display:inline-flex;margin:0 8px;padding:7px 15px;border-radius:20px;background:#fff9}
+#scene canvas{touch-action:none}
+@media(min-width:761px) and (max-width:1090px){
+ .launch{gap:7px}
+ .launch .primary,#cabShortcut{padding:0 13px;font-size:14px;gap:6px;height:44px;margin-top:20px}
+}
+@media(min-width:761px) and (max-width:884px){
+ #cabShortcut svg{display:none}
+}
+@media(max-width:760px){
+ .ed .intro{top:73px}
+ .ed .intro p{max-width:53%;line-height:1.28}
+ .ed .launch{position:absolute;right:0;top:3px;flex-direction:column;align-items:stretch;gap:7px}
+ .ed .launch .primary,#cabShortcut{position:static;font-size:13px;height:40px;margin:0;padding:0 13px;gap:7px}
+ .ed .launch svg{width:17px}
+ .ed #stage:not(.zoomed){top:196px}
+ .ed #gallery:not(.expanded){height:calc(346px + 58vw)}
+ .ed #gallery.expanded #stage:not(.zoomed){top:60px}
+}
+@media(max-width:390px){
+ .ed .intro small{letter-spacing:.7px;font-size:9px}
+ .ed .intro small:before{display:none}
+ .ed h1{font-size:clamp(39px,12.8vw,50px)}
+ .ed .launch .primary,#cabShortcut{font-size:12px;padding:0 9px;gap:5px}
+}

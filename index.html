@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EpPROEKT — устройство электропоездов ЭП2Д и ЭД4М</title>
 <meta name="theme-color" content="#e1efff">
-<link rel="stylesheet" href="style.css?v=ed431r1">
+<link rel="stylesheet" href="style.css?v=ed431r2">
 </head><body>
 <div class="sky" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="clearPaper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -18 -18 -18 52.1 0"/></filter></defs></svg>
@@ -52,22 +52,23 @@
 </div>
 <div id="news" class="glass" hidden>
 <strong>Уведомления</strong><button aria-label="Закрыть уведомления" id="dismiss">×</button>
-<a href="?train=ed4m#model"><img src="ed0.webp" alt=""><span>Добавлен новый электропоезд — ЭД4М<b>Открыть ЭД4М →</b></span></a>
+<a href="?train=ed4m&amp;v=431r2#model"><img src="train0431/view-0.webp" alt=""><span>Добавлен новый электропоезд — ЭД4М<em>Обновлены 3D-модель № 0431 и кабина машиниста.</em><b>Открыть ЭД4М →</b></span></a>
 </div>
 <div id="garland" hidden></div></header>
 <div id="snow" aria-hidden="true"></div>
 <main id="model" class="wrap">
 <div id="gallery" class="glass">
-<div class="railway" aria-label="Выбор электропоезда"><a id="ep" href="?train=ep2d#model">ЭП2Д</a><a id="ed" href="?train=ed4m#model">ЭД4М<i></i></a></div>
+<div class="railway" aria-label="Выбор электропоезда"><a id="ep" href="?train=ep2d&amp;v=431r2#model">ЭП2Д</a><a id="ed" href="?train=ed4m&amp;v=431r2#model">ЭД4М<i></i></a></div>
 <div class="options">
 <button id="toggle" aria-pressed="true">Метки<span></span></button>
 <button class="round" id="full" aria-label="Развернуть галерею" title="Развернуть галерею"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 </div>
 <div class="intro">
-<small>Электропоезд</small>
+<small id="seriesLabel">Электропоезд</small>
 <h1 class="series"></h1>
 <p>Пригородный электропоезд <br>постоянного тока</p>
-<button id="main3d" class="primary"><svg viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5l10 5.6 10-5.6M12 13v10"/></svg>3D-модель</button>
+<div class="launch"><button id="main3d" class="primary"><svg viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5l10 5.6 10-5.6M12 13v10"/></svg>3D-модель</button>
+<button id="cabShortcut" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19a10 10 0 1 1 18 0H3ZM12 15l4-6M5 13h1m12 0h1M12 6v1"/><circle cx="12" cy="15" r="1"/></svg>Кабина</button></div>
 </div>
 <div id="stage">
 <div id="frame"><img draggable="false" id="photo" alt=""><div id="pins"></div></div>
@@ -93,19 +94,19 @@ EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
 <dialog id="unitDialog" aria-labelledby="unit"><button id="close" aria-label="Закрыть">×</button><div class="inside"><div id="scene"><span>Перетащите для вращения · Нажмите на деталь</span><div id="reference" hidden><img alt="Фотография реального узла"><div id="angles"><button onclick="photoStep(-1)" aria-label="Предыдущий ракурс">‹</button><strong id="angle">1 / 5</strong><button onclick="photoStep(1)" aria-label="Следующий ракурс">›</button></div><a id="credit" href="https://commons.wikimedia.org/wiki/File:EP2D-0002_side_and_motor_bogie.jpg" target="_blank" rel="noopener">© Трансмашхолдинг · Андрей Замахин ↗</a></div>
 <div id="pins3d"></div><button id="marks" aria-pressed="true" hidden>Метки</button><div id="controls"><button id="panel" onclick="dashboard()">3D-пульт</button><button id="original">Фото</button><button aria-label="Уменьшить модель" onclick="scaleModel(.8)">−</button><button aria-label="Увеличить модель" onclick="scaleModel(1.25)">+</button><button onclick="home()">Сброс</button><button id="export" title="Сохранить ракурс 2048 × 2048">↓ PNG</button></div></div><aside><small id="number"></small><h2 id="unit"></h2><p id="desc"></p><button id="enterCab" hidden></button><button id="driver" onclick="driverView()" hidden>С места машиниста ↗</button><button id="reverse" hidden></button><div id="help" hidden><div id="choices"></div><div class="explanation" aria-live="polite"><h3 id="partTitle"></h3><p id="explain"></p><button id="focusPart" onclick="locate()">Рассмотреть в 3D ↗</button></div><p class="note">Расположение манометров и показания стрелок условные. <a target="_blank" rel="noopener" href="https://scbist.com/xx2/51958-09-2018-pnevmaticheskoe-tormoznoe-oborudovanie-elektropoezda-ep2d.html">Описание тормозного оборудования ↗</a></p></div><button id="all"></button><div id="list"></div><p class="note">Визуальная реконструкция. Размеры и скрытые элементы приблизительны.</p><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></aside></div></dialog>
 
-<dialog id="wait431" aria-labelledby="waitTitle"><strong id="waitTitle" role="status">Загружаем ЭД4М-0431…</strong><button id="retry431" hidden>Повторить</button><button onclick="this.closest('dialog').close()">Закрыть</button></dialog>
-<script src="welcome.js?v=ed431r1"></script>
-<script src="data.js?v=ed431r1"></script>
-<script src="ed-data.js?v=ed431r1"></script>
-<script src="ui.js?v=ed431r1"></script>
-<script src="three.min.js?v=ed431r1"></script>
-<script src="materials.js?v=ed431r1"></script>
-<script src="console.js?v=ed431r1"></script>
-<script src="details.js?v=ed431r1"></script>
-<script src="raster.js?v=ed431r1"></script>
-<script src="ed431.js?v=ed431r1"></script>
-<script src="ed-model.js?v=ed431r1"></script>
-<script src="ed-cab.js?v=ed431r1"></script>
-<script src="guide.js?v=ed431r1"></script>
-<script src="model.js?v=ed431r1"></script>
+<dialog id="wait431" aria-labelledby="waitTitle"><img src="train0431/view-0.webp" width="216" height="144" alt=""><strong id="waitTitle" role="status">Загружаем ЭД4М-0431…</strong><button id="retry431" hidden>Повторить</button><button onclick="this.closest('dialog').close()">Закрыть</button></dialog>
+<script src="welcome.js?v=ed431r2"></script>
+<script src="data.js?v=ed431r2"></script>
+<script src="ed-data.js?v=ed431r2"></script>
+<script src="ui.js?v=ed431r2"></script>
+<script src="three.min.js?v=ed431r2"></script>
+<script src="materials.js?v=ed431r2"></script>
+<script src="console.js?v=ed431r2"></script>
+<script src="details.js?v=ed431r2"></script>
+<script src="raster.js?v=ed431r2"></script>
+<script src="ed431.js?v=ed431r2"></script>
+<script src="ed-model.js?v=ed431r2"></script>
+<script src="ed-cab.js?v=ed431r2"></script>
+<script src="guide.js?v=ed431r2"></script>
+<script src="model.js?v=ed431r2"></script>
 </body></html>

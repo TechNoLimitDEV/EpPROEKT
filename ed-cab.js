@@ -158,38 +158,89 @@ function edDesk(){
  })
 }
 function edRear(){
+ // Keep the original label strips. Several inscriptions are too small to transcribe.
+ const strip=(x,y,w,h,x0,y0,x1,y1)=>{
+  box(x,y,.126,w,h,.018,0xe5e2d7)
+  const decal=veneer(x,y,.137,w,h,'-rear',[x0,y0,x1,y0,x1,y1,x0,y1])
+  decal.material.color.setHex(0xe5e2d7)
+  if(decal.material.map)decal.material.color.setHex(0xffffff)
+ }
+ const lamp=(x,y,c)=>{
+  cyl(x,y,.149,.087,.07,iron)
+  ring(x,y,.183,.076,.008,edge)
+  mesh(new T.SphereGeometry(.072,20,12),c,x,y,.177).scale.z=.54
+ }
+
  part('Корпус щита',0,0,-1.41)
  plate(0,0,-.214,3.8,4.522,.54,.073,iron)
  plate(0,0,.068,3.711,4.429,.088,.033,0xb7bdc3)
  for(let x of [-1.73,1.73])for(let y of [-2.08,2.08])bolt(x,y,.124,.044)
+ for(const y of [-1.76,1.32]){
+  cyl(1.47,y,.128,.063,.029,rubber)
+  bolt(1.47,y,.148,.041,edge)
+ }
+ face(1.393,-.48,.118,.41,.37,g=>{
+  g.beginPath();g.moveTo(500,55);g.lineTo(950,930);g.lineTo(50,930);g.closePath()
+  g.fillStyle='#ffbe1e';g.fill();g.lineWidth=57;g.strokeStyle='#191a19';g.stroke()
+  g.beginPath();g.moveTo(537,266);g.lineTo(389,570);g.lineTo(500,548)
+  g.lineTo(460,782);g.lineTo(626,449);g.lineTo(501,482);g.closePath()
+  g.fillStyle='#191a19';g.fill()
+ },144)
  part(rearMarks[0][0],0,1.21,.66)
  for(let x of [-.331,.415]){
   plate(x,1.755,.214,.566,.496,.19,.03,0xd3cbb5)
   box(x,1.779,.318,.183,.24,.033,black)
+  face(x,1.779,.337,.165,.222,g=>{
+   g.fillStyle='#262b2c';g.fillRect(0,0,1000,1000)
+   for(let j=0;j<13;j++){
+    g.fillStyle=j%3?'#bdad83':'#f3d9a1';g.fillRect(90,99+j*64,j%3?107:183,12)
+   }
+   for(let i=0;i<3;i++){
+    g.fillStyle='#928c74';g.fillRect(340+i*208,119,24,754)
+    g.fillStyle='#f8edd2';g.fillRect(303+i*208,350+i*146,95,24)
+   }
+  },128)
+  for(const a of [-.106,.108]){
+   cyl(x+a,1.474,.214,.051,.097,iron,'y')
+   ring(x+a,1.449,.214,.047,.009,steel,'y')
+  }
   cyl(x+.138,1.304,.178,.083,.156,graphite)
+  box(x+.138,1.305,.257,.018,.116,.016,chrome).rotation.z=.51
  }
- const toggle=(x,y)=>{cyl(x,y,.151,.078,.073,iron);ring(x,y,.193,.058,.013,chrome);rod([x,y,.183],[x-.021,y-.081,.337],.022,chrome)}
+ const toggle=(x,y)=>{
+  bolt(x,y,.147,.079,steel)
+  ring(x,y,.173,.055,.013,chrome)
+  cyl(x,y,.176,.041,.046,black)
+  rod([x,y,.182],[x-.021,y-.081,.337],.022,edge)
+  mesh(new T.SphereGeometry(.029,12,8),chrome,x-.021,y-.081,.337)
+ }
  for(let j=0;j<3;j++){
   part(rearMarks[1+j][0],(j-1)*1.327,.53-j*.498,1.165+j*.411)
   let y=[.884,.269,-.285][j]
-  box(-.056,y+.177,.126,2.71-.35*j,.139,.021,0xe9e6d9)
+  const cuts=[[499,210,988,236],[555,315,1044,342],[561,422,911,450]]
+  strip([-.133,.131,-.127][j],y+.177,[2.61,2.62,1.881][j],.139,...cuts[j])
   for(let i=[-3,-2,0][j];i<=[3,2,2][j];i++)toggle(i*.361-.12,y)
-  if(j===0)for(let x of [-.842,-.481])cyl(x,.73,.147,.079,.077,0xc82025)
-  if(j===1){cyl(.601,.121,.147,.079,.077,0x008552);box(1.28,.295,.168,.184,.314,.113,rubber)}
-  if(j===2)for(let x of [-.93,-.497])cyl(x,y,.178,.122,.112,graphite)
+  if(j===0)for(let x of [-.842,-.481])lamp(x,.73,0xd2292a)
+  if(j===1){lamp(.601,.121,0x009b5e);box(1.28,.295,.168,.184,.314,.113,rubber);plate(1.28,.34,.261,.134,.139,.117,.02,graphite).rotation.x=.26}
+  if(j===2)for(let x of [-.93,-.497]){cyl(x,y,.178,.122,.112,graphite);ring(x,y,.237,.099,.016,rubber);cyl(x,y,.235,.072,.022,iron)}
  }
  part(rearMarks[4][0],-1.356,-.812,1.283)
+ strip(-.13,-.704,1.884,.147,556,545,913,573)
  for(let j=-2;j<=2;j++){
   let x=-.13+j*.327
   box(x,-.991,.17,.202,.392,.11,rubber)
   box(x,-.991,.249,.157,.341,.104,0xd9540f).rotation.x=.225
   box(x,-.927,.321,.108,.022,.014,0xffbb39)
+  for(let n=0;n<3;n++)box(x,-1.06-n*.031,.298-n*.006,.124,.012,.014,0xfd8025)
  }
  part(rearMarks[5][0],1.385,-1.136,1.231)
+ strip(-.437,-1.55,.367,.114,648,713,717,734)
  toggle(-1.217,-1.79);toggle(-.873,-1.79);cyl(-.437,-1.79,.164,.12,.132,black)
  for(let x of [.034,.742]){
   box(x,-1.79,.137,.502,.45,.041,0xbe8179)
   cyl(x,-1.79,.191,.11,.144,rubber)
+  ring(x,-1.79,.227,.122,.014,iron)
+  for(const y of [-1.57,-2.015])bolt(x,y,.17,.026,steel)
   plate(x,-1.79,.312,.083,.527,.109,.025,black).rotation.z=.111
  }
 }

@@ -94,13 +94,13 @@ $('#reference').hidden=true;$('#original').textContent='Фото';
 root.rotation.set(guided()?.29:.285,guided()?.24:current<3?.69:-.42,0,'YXZ');magnify=1;root.position.set(0,0,0);if(isED&&current===0)root.rotation.set(.329,.673,0,'XYZ');size()
 }
 function openUnit(i,after){
- if(isED&&(i===0||i===7)&&!trainAsset){
+ if(isED&&!trainAsset&&(i===0||i===7&&!cabAsset)){
   const wait=$('#wait431')
-  $('#waitTitle').textContent='Загружаем ЭД4М-0431…'
+  $('#waitTitle').textContent=i===7?'Загружаем кабину ЭД4М-0431…':'Загружаем ЭД4М-0431…'
   $('#retry431').hidden=true
   if(!wait.open)wait.showModal()
   $('#retry431').onclick=()=>openUnit(i,after)
-  return fetch431().then(()=>{
+  return fetch431(i===7).then(()=>{
    if(wait.open){wait.close();openUnit(i,after)}
   },error=>{
    console.error(error)
@@ -181,5 +181,13 @@ $('#reference').hidden=true;$('#original').textContent='Фото';if(current===1
 size()
 }
 
-if(!isED)for(const code of ['11','12','13','14'])loadCabTexture(code)
+for(const code of isED?['-rear']:['11','12','13','14'])loadCabTexture(code)
 
+
+// Direct links also work on the GitHub Pages project subpath.
+if(isED){
+ const target=params.get('view')
+ if(target==='train')openUnit(0)
+ if(target==='cab')openUnit(7,driverView)
+ if(target==='rear')openUnit(13)
+}
