@@ -29,27 +29,41 @@ function explain(name){
  if(name.startsWith('Боковое'))return 'Позволяет наблюдать за платформой и обстановкой сбоку от кабины.'
  return explanations[name]
 }
-const keyParts=[
+const epMarks=[
  ['Левый контроллер · тяга и ЭДТ','Тяга и ЭДТ',[-.826,-.27,.064],[.449,.743]],
  ['Правый контроллер · КПТ','КПТ',[1.06,-.255,-.068],[.634,.673]],
  ['Манометр ТЦ','ТЦ',[-1.437,.14,-.484],[.279,.628]],
  ['Манометр УР и ТМ','УР / ТМ',[1.415,.19,-.522],[.588,.537]],
  ['Манометр ПМ и ТЦ','ПМ / ТЦ',[1.783,.19,-.42],[.63,.532]]
 ]
+let keyParts,positions,cabPhotos
+function guided(){return current===7||current===13}
 let chosen='',marks=true
 function guideStart(){
- chosen=keyParts[0][0];marks=true;shotIndex=0;$('#angles').hidden=current!==7;$('#angle').textContent='1 / 5'
- $('#help').hidden=$('#marks').hidden=current!==7
- $('#desc').hidden=current===7
- $('#scene>span').textContent=current===7?'Выберите прибор на модели или в списке':'Перетащите для вращения · Нажмите на деталь'
- $('#scene').classList.toggle('driving',current===7)
- $('#pins3d').innerHTML=current===7?keyParts.map(([name],i)=>'<button aria-label="'+name+'" title="'+name+'" onclick="choose('+groups.findIndex(g=>g.name===name)+')">'+(i+1)+'</button>').join(''):''
- $('#choices').innerHTML=current===7?keyParts.map(([name,label],i)=>'<button onclick="choose('+groups.findIndex(g=>g.name===name)+')">'+(i+1)+' · '+label+'</button>').join(''):''
- if(current===7)choose(groups.findIndex(g=>g.name===chosen))
+ const rear=current===13
+ keyParts=isED?(rear?rearMarks:deskMarks):epMarks
+ positions=isED?(rear?rearShots:deskShots):epShots
+ cabPhotos=isED?(rear?['-rear']:['-wide','-desk','-dark']):shots
+ $('#reverse').hidden=!isED||!guided()
+ $('#reverse').textContent=rear?'← К пульту машиниста':'Задний блок тумблеров →'
+ $('#reverse').onclick=()=>{const photo=!$('#reference').hidden;openUnit(rear?7:13);if(photo)$('#original').click()}
+ if(isED)$('#help .note').textContent='Учебная реконструкция по фотографиям разных кабин. Показания приборов условны. Подписи отдельных цепей на заднем щите неразборчивы.'
+ if(guided())$('#reference img').src='cab'+cabPhotos[0]+'.webp'
+ $('#panel').textContent=rear?'3D-щит':'3D-пульт'
+ $('#reference img').alt=units[current].name
+
+ chosen=keyParts[0][0];marks=true;shotIndex=0;$('#angles').hidden=!guided()||rear;$('#angle').textContent='1 / '+cabPhotos.length
+ $('#help').hidden=$('#marks').hidden=!guided()
+ $('#desc').hidden=guided()
+ $('#scene>span').textContent=guided()?'Выберите прибор на модели или в списке':'Перетащите для вращения · Нажмите на деталь'
+ $('#scene').classList.toggle('driving',guided())
+ $('#pins3d').innerHTML=guided()?keyParts.map(([name],i)=>'<button aria-label="'+name+'" title="'+name+'" onclick="choose('+groups.findIndex(g=>g.name===name)+')">'+(i+1)+'</button>').join(''):''
+ $('#choices').innerHTML=guided()?keyParts.map(([name,label],i)=>'<button onclick="choose('+groups.findIndex(g=>g.name===name)+')">'+(i+1)+' · '+label+'</button>').join(''):''
+ if(guided())choose(groups.findIndex(g=>g.name===chosen))
 }
 function choose(index){
  chosen=groups[index].name
- $('#partTitle').textContent=chosen;$('#explain').textContent=explain(chosen)
+ $('#partTitle').textContent=chosen;$('#explain').textContent=(isED&&keyParts.find(k=>k[0]===chosen)?.[3])||explain(chosen)||'Элемент учебной модели кабины.'
  $('#focusPart').hidden=!keyParts.find(k=>k[0]===chosen)
  for(let sel of ['#pins3d','#choices'])Array.from($(sel).children).forEach((el,i)=>el.setAttribute('aria-pressed',String(keyParts[i][0]===chosen)))
  $('aside').scrollTop=0
@@ -63,7 +77,7 @@ function locate(){
  magnify=4;size()
 }
 function placeMarks(){
- if(current!==7)return
+ if(!guided())return
  let isPhoto=!$('#reference').hidden
  let W=view.clientWidth,H=view.clientHeight,points=positions[shotIndex],S=Math.min(W/1536,H/points[0])
  let nodes=$('#pins3d').children
@@ -72,10 +86,10 @@ function placeMarks(){
  let p=new T.Vector3(...point).applyMatrix4(g.matrixWorld).project(camera)
  let x=isPhoto?W/2+(points[j+1][0]-768)*S:(1+p.x)*W/2
  let y=isPhoto?H/2+(points[j+1][1]-points[0]/2)*S:(1-p.y)*H/2
- let delta=j<2?1:-1
- let dx=[-12,12,0,-15,15][j]
+ let delta=current===13?(j%2?1:-1):[0,1,5].includes(j)?1:-1
+ let dx=[-12,12,0,-15,15,7][j]
  let dy=delta*(isPhoto?Math.max(28,S*81):Math.min(90,Math.max(31,W*magnify*.036)))
- if(y+dy<17||y+dy>H-17)dy=-dy;node.hidden=!marks||x<0||x>W||y<0||y>H
+ if(y+dy<17||y+dy>H-17)dy=-dy;dx=Math.max(16-x,Math.min(W-16-x,dx));node.hidden=!marks||x<0||x>W||y<0||y>H
  node.style.left=x+'px';node.style.top=y+'px'
  node.style.setProperty('--dx',dx+'px');node.style.setProperty('--dy',dy+'px')
  node.style.setProperty('--len',Math.hypot(dx,dy)+'px');node.style.setProperty('--ang',Math.atan2(-dx,dy)+'rad')
@@ -83,7 +97,7 @@ function placeMarks(){
 }
 $('#marks').onclick=()=>{marks=!marks;$('#marks').setAttribute('aria-pressed',String(marks));placeMarks()}
 let shotIndex=0
-const positions=[
+const epShots=[
  [912,[502,436],[883,532],[486,229],[1157,301],[1241,343]],
  [1157,[686,853],[972,777],[426,722],[899,618],[969,612]],
  [1024,[745,623],[1041,557],[533,507],[997,405],[1052,410]],
@@ -91,15 +105,16 @@ const positions=[
  [873,[815,769],[1345,690],[504,505],[1220,409],[1332,418]]
 ]
 function photoStep(n){
- shotIndex=(shotIndex+5+n)%5
- $('#reference img').src='cab'+shots[shotIndex]+'.webp'
- $('#angle').textContent=(shotIndex+1)+' / 5'
+ shotIndex=(shotIndex+cabPhotos.length+n)%cabPhotos.length
+ $('#reference img').src='cab'+cabPhotos[shotIndex]+'.webp'
+ $('#angle').textContent=(shotIndex+1)+' / '+cabPhotos.length
  placeMarks()
 }
 $('#reference img').onclick=e=>{
- if(current!==7)return
+ if(!guided())return
  let H=positions[shotIndex][0],s=Math.min(view.clientWidth/1536,view.clientHeight/H)
  let x=(e.offsetX-view.clientWidth/2)/s+768,y=(e.offsetY-view.clientHeight/2)/s+H/2
  let ds=positions[shotIndex].slice(1).map(([a,b])=>Math.hypot(x-a,y-b)),d=Math.min(...ds)
  if(d<93)choose(groups.findIndex(g=>g.name===keyParts[ds.indexOf(d)][0]))
 }
+

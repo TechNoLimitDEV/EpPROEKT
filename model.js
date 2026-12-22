@@ -5,6 +5,7 @@ camera.position.z=30
 let render,canvas,groups=[],active,drag,dirty=true,span
 try{render=new T.WebGLRenderer({antialias:true,alpha:true});render.setPixelRatio(1);canvas=render.domElement}catch{canvas=document.createElement('canvas')}
 view.append(canvas)
+canvas.setAttribute('aria-label','Разборная модель узла')
 const steel=0x8493a3,black=0x27323f,red=0xe34521,white=0xe1e6eb,gold=0xffad17,glass=0x416582
 function part(name,x,y,z){active=new T.Group();active.name=name;active.delta=new T.Vector3(x,y,z);active.amount=0;active.out=false;root.add(active);groups.push(active)}
 function mesh(geo,c,x,y,z){let obj=new T.Mesh(geo,new T.MeshStandardMaterial({color:c,roughness:.48,metalness:.18}));obj.position.set(x,y,z);active.add(obj);return obj}
@@ -65,11 +66,11 @@ part('Уплотнитель',0,.5,-.75);rim(0,0,0,3.65,2.45,.2,black)
 for(let s of [-1,1]){part(s<0?'Внутреннее стекло':'Наружное стекло',0,0,s<0?.85:2.55);box(0,0,s*.08,3.47,2.29,.08,glass)}
 }}
 function refresh(){
-$('#list').innerHTML=current===7?groups.map((g,i)=>'<div class="cabRow"><button onclick="choose('+i+')">'+g.name+'</button><button aria-label="'+(g.out?'Вернуть ':'Снять ')+g.name+'" onclick="flip('+i+')">'+(g.out?'Вернуть':'Снять')+'</button></div>').join(''):groups.map((g,i)=>'<button onclick="flip('+i+')">'+g.name+'<b>'+(g.out?'Вернуть':'Снять')+'</b></button>').join('')
+$('#list').innerHTML=guided()?groups.map((g,i)=>'<div class="cabRow"><button onclick="choose('+i+')">'+g.name+'</button><button aria-label="'+(g.out?'Вернуть ':'Снять ')+g.name+'" onclick="flip('+i+')">'+(g.out?'Вернуть':'Снять')+'</button></div>').join(''):groups.map((g,i)=>'<button onclick="flip('+i+')">'+g.name+'<b>'+(g.out?'Вернуть':'Снять')+'</b></button>').join('')
 $('#all').textContent=groups.every(g=>g.out)?'Собрать всё':'Разобрать всё';dirty=true
 }
-function flip(i){$('#reference').hidden=true;$('#original').textContent='Фото';if(current===7&&magnify>1.8)home();groups[i].out=!groups[i].out;refresh()}
-$('#all').onclick=()=>{$('#reference').hidden=true;$('#original').textContent='Фото';let state=groups.some(g=>!g.out);if(current===7)home();groups.forEach(g=>g.out=state);refresh()}
+function flip(i){$('#reference').hidden=true;$('#original').textContent='Фото';if(guided()&&magnify>1.8)home();groups[i].out=!groups[i].out;refresh()}
+$('#all').onclick=()=>{$('#reference').hidden=true;$('#original').textContent='Фото';let state=groups.some(g=>!g.out);if(guided())home();groups.forEach(g=>g.out=state);refresh()}
 
 let current=0,magnify=1,loop=0,base,spread=0,idleTimer
 function size(){
@@ -78,25 +79,30 @@ let r=w/h,k=span/2*Math.max(1,1/r)/magnify
 Object.assign(camera,{left:-k*r,right:k*r,top:k,bottom:-k});camera.updateProjectionMatrix();dirty=true
 }
 function resolution(big){
-let r=view.clientWidth/view.clientHeight,L=big?2048:(current===7?600:780),w=Math.round(L*Math.min(r,1)),h=Math.round(L*Math.min(1,1/r))
+let r=view.clientWidth/view.clientHeight,L=big?2048:(guided()?600:780),w=Math.round(L*Math.min(r,1)),h=Math.round(L*Math.min(1,1/r))
 if(canvas.width!==w||canvas.height!==h){if(render)render.setSize(w,h,false);else{canvas.width=w;canvas.height=h}}
 }
 new ResizeObserver(size).observe(view)
 function home(){
 $('#reference').hidden=true;$('#original').textContent='Фото';
-root.rotation.set(current===7?.29:.285,current===7?.24:current<3?.69:-.42,0,'YXZ');magnify=1;root.position.set(0,0,0);size()
+root.rotation.set(guided()?.29:.285,guided()?.24:current<3?.69:-.42,0,'YXZ');magnify=1;root.position.set(0,0,0);size()
 }
 function openUnit(i){
 current=i;clearTimeout(idleTimer);cancelAnimationFrame(loop)
-root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});root.clear();groups=[];make(i);refine(i)
-base=[10.4,9.7,9.7,6.6,6.6,9,6.95,8.35,7.3,5.6,6.2,5.6,5.6][i]
+root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});root.clear();groups=[]
+if(isED&&i<3)edCar(i)
+else if(isED&&i===7)edDesk()
+else if(i===13)edRear()
+else{make(i);refine(i)}
+base=[10.4,9.7,9.7,6.6,6.6,9,6.95,8.35,7.3,5.6,6.2,5.6,5.6,5.8][i]
+if(isED&&i<3)base=11.6
 span=base;spread=0
 $('#unit').textContent=units[i].name;$('#desc').textContent=units[i].text
-$('#number').textContent=groups.length+' элементов · 3D / 2048 px'
-$('#panel').hidden=i!==7;$('#original').hidden=![5,7].includes(i);$('#reference').hidden=true
-$('#original').textContent='Фото';$('#reference img').src=i===7?'cab11.webp':'bogie.jpg'
+$('#number').textContent=series+' · 3D · Деталей: '+groups.length
+$('#panel').hidden=!guided();$('#original').hidden=!(guided()||i===5&&!isED);$('#reference').hidden=true
+$('#original').textContent='Фото';if(i===5&&!isED)$('#reference img').src='bogie.jpg'
 $('#credit').hidden=i!==5
-dialog.showModal();guideStart();dialog.scrollTop=0;$('aside').scrollTop=0;home();if(i===7){dashboard();$('#marks').setAttribute('aria-pressed','true')}refresh();loop=requestAnimationFrame(draw)
+if(!dialog.open)dialog.showModal();guideStart();dialog.scrollTop=0;$('aside').scrollTop=0;home();if(guided()){dashboard();$('#marks').setAttribute('aria-pressed','true')}refresh();loop=requestAnimationFrame(draw)
 }
 $('#original').onclick=()=>{let el=$('#reference');el.hidden=!el.hidden;$('#original').textContent=el.hidden?'Фото':'В 3D';placeMarks()}
 function scaleModel(dir){if(!$('#reference').hidden){$('#reference').hidden=true;$('#original').textContent='Фото'}magnify=Math.min(4,Math.max(.5,magnify*dir));size()}
@@ -116,7 +122,7 @@ canvas.onpointercancel=()=>drag=null
 canvas.onpointerup=e=>{
 if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
 let ray=new T.Raycaster();ray.setFromCamera({x:e.offsetX/canvas.clientWidth*2-1,y:1-e.offsetY/canvas.clientHeight*2},camera)
-let hit=ray.intersectObjects(groups,true)[0];if(hit){let i=groups.indexOf(hit.object.parent);if(current===7)choose(i);else flip(i)}
+let hit=ray.intersectObjects(groups,true)[0];if(hit){let i=groups.indexOf(hit.object.parent);if(i>=0){if(guided())choose(i);else flip(i)}}
 }drag=null}
 
 function paint(full){resolution(full);if(render)render.render(world,camera);else software();placeMarks()}
@@ -125,7 +131,7 @@ if(!dialog.open)return
 if(dirty){
 dirty=false;let max=0
 for(let g of groups){let diff=Number(g.out)-g.amount;if(Math.abs(diff)>.004){g.amount+=diff*.26;dirty=true}else g.amount=Number(g.out);g.position.copy(g.delta).multiplyScalar(g.amount);max=Math.max(max,g.amount)}
-span=base+max*(current===5?4.65:current===7?4.8:3.88)
+span=base+max*(current===5?4.65:guided()?4.8:3.88)
 let next=dirty;size();dirty=next
 clearTimeout(idleTimer)
 if(render)paint(true);else{paint(false);idleTimer=setTimeout(()=>{if(dialog.open)paint(true)},160)}
@@ -134,7 +140,15 @@ loop=requestAnimationFrame(draw)}
 
 canvas.oncontextmenu=e=>e.preventDefault()
 function dashboard(){
-$('#reference').hidden=true;$('#original').textContent='Фото';root.rotation.set(.407,-.27,-.036,'XYZ');magnify=1.52;root.position.set(0,-.045,0);size()
+$('#reference').hidden=true;$('#original').textContent='Фото';if(current===13){
+ root.rotation.set(0,0,0);magnify=1;root.position.set(0,0,0)
+}else if(isED){
+ root.rotation.set(.46,-.17,0,'XYZ');magnify=1.23;root.position.set(0,.62,0)
+}else{
+ root.rotation.set(.407,-.27,-.036,'XYZ');magnify=1.52;root.position.set(0,-.045,0)
+}
+size()
 }
 
-for(let code of ['11','12','13','14'])loadCabTexture(code)
+for(let code of isED?['-desk','-wide']:['11','12','13','14'])loadCabTexture(code)
+

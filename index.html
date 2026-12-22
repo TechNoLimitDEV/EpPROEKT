@@ -1,5 +1,13 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EpPROEKT — устройство электропоезда ЭП2Д</title><link rel="stylesheet" href="style.css">
-<div id="welcome">
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EpPROEKT — устройство электропоездов ЭП2Д и ЭД4М</title>
+<meta name="theme-color" content="#e1efff">
+<link rel="stylesheet" href="style.css?v=ed4m">
+</head><body>
+<div class="sky" aria-hidden="true"></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="clearPaper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -18 -18 -18 1 51.1"/></filter></defs></svg>
+<div id="welcome" hidden>
 <div class="logotype">Ep<b>PROEKT</b></div>
 <div class="rail">
 <svg id="express" viewBox="-50 0 1780 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -33,19 +41,74 @@
 </svg>
 </div>
 <button id="skipIntro">Пропустить →</button></div>
-<div id="support" hidden><a href="https://donatepay.ru/don/1546672" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z"/></svg>Поддержать разработчиков</a><button aria-label="Скрыть кнопку поддержки" id="hideSupport" hidden>×</button></div>
-<script src="welcome.js"></script>
-<header><div class="wrap"><a class="brand" href="index.html#model"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="17" rx="4"/><path d="M4 11h16M12 2v9M7 15h1m8 0h1M8 19l-3 3m11-3 3 3"/></svg>Ep<b>PROEKT</b></a><nav><a href="index.html#model">Галерея</a><a href="index.html#facts">Факты</a><a href="index.html#device">Устройство</a><a href="index.html#manual">Учебник</a></nav><button id="weather" aria-pressed="true">❄ Снег</button></div><div id="garland"></div></header><div id="snow" aria-hidden="true"></div>
-<main id="model"><div id="gallery">
-<div id="frame"><img draggable="false" id="photo" src="2.webp"><div id="pins"></div></div>
-<div class="caption"><small id="counter"></small><h1 id="title"></h1></div>
-<button id="toggle"></button>
-<div id="tools"></div><button id="sound"></button><div id="dots"></div></div>
-<div class="wrap"><div id="tips"></div>
-<div id="quick"><button onclick="openUnit(7)">Кабина машиниста <b>3D ↗</b></button><button onclick="openUnit(5)">Моторная тележка <b>3D ↗</b></button></div><section id="facts"><h2>Основные факты</h2><p>Коротко о конструкции и возможностях электропоезда ЭП2Д.</p><div class="grid" id="cards"></div></section>
-<section id="device"><h2>Устройство ЭП2Д</h2><p>Выберите узел, чтобы разобрать его на части и собрать заново.</p><div class="grid" id="parts"></div><h2>Технические характеристики</h2><dl></dl></section>
-<section id="manual"><small>Учебный материал</small><h2>Подробно об ЭП2Д</h2><div id="chapters"></div></section>
-<section id="team"><h2>Вклад в разработку</h2><div class="names"><strong>Степан ≈ 80%</strong><strong>Михаил ≈ 20%</strong></div><div class="bar"></div></section><footer>EpPROEKT · Учебные схемы ЭП2Д &nbsp; <a href="https://ep2d-interactive-3d-ezt3.bolt.host/">Источник фотографий и учебных материалов ↗</a><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></footer></div></main>
-<dialog><button id="close" aria-label="Закрыть">×</button><div class="inside"><div id="scene"><span>Перетащите для вращения · Нажмите на деталь</span><div id="reference" hidden><img alt="Фотография реального узла"><div id="angles"><button onclick="photoStep(-1)" aria-label="Предыдущий ракурс">‹</button><strong id="angle">1 / 5</strong><button onclick="photoStep(1)" aria-label="Следующий ракурс">›</button></div><a id="credit" href="https://commons.wikimedia.org/wiki/File:EP2D-0002_side_and_motor_bogie.jpg" target="_blank" rel="noopener">© Трансмашхолдинг · Андрей Замахин ↗</a></div>
-<div id="pins3d"></div><button id="marks" aria-pressed="true" hidden>Метки</button><div id="controls"><button id="panel" onclick="dashboard()">3D-пульт</button><button id="original">Фото</button><button aria-label="Уменьшить модель" onclick="scaleModel(.8)">−</button><button aria-label="Увеличить модель" onclick="scaleModel(1.25)">+</button><button onclick="home()">Сброс</button><button id="export" title="Сохранить ракурс 2048 × 2048">↓ PNG</button></div></div><aside><small id="number"></small><h2 id="unit"></h2><p id="desc"></p><div id="help" hidden><div id="choices"></div><div class="explanation" aria-live="polite"><h3 id="partTitle"></h3><p id="explain"></p><button id="focusPart" onclick="locate()">Рассмотреть в 3D ↗</button></div><p class="note">Расположение манометров и показания стрелок условные. <a target="_blank" rel="noopener" href="https://scbist.com/xx2/51958-09-2018-pnevmaticheskoe-tormoznoe-oborudovanie-elektropoezda-ep2d.html">Описание тормозного оборудования ↗</a></p></div><button id="all"></button><div id="list"></div><p class="note">Визуальная реконструкция. Размеры и скрытые элементы приблизительны.</p><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></aside></div></dialog>
-<script src="data.js"></script><script src="ui.js"></script><script src="three.min.js"></script><script src="materials.js"></script><script src="console.js"></script><script src="details.js"></script><script src="raster.js"></script><script src="guide.js"></script><script src="model.js"></script></html>
+
+<header class="wrap glass">
+<a class="brand" href="#model"><span><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="17" rx="4"/><path d="M4 11h16M12 2v9M7 15h1m8 0h1M8 19l-3 3m11-3 3 3"/></svg></span>Ep<b>PROEKT</b></a>
+<nav aria-label="Разделы"><a href="#model">Галерея</a><a href="#facts">Факты</a><a href="#device">Устройство</a><a href="#manual">Учебник</a></nav>
+<div class="actions">
+<button id="sound" class="round"></button>
+<button id="weather" class="round" aria-label="Снег"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4M17 18l-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1"/></svg></button>
+<button id="bell" class="round" aria-label="Уведомления" title="Уведомления" aria-expanded="false" aria-controls="news"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 3 6 3 8H3c0-2 3-2 3-8M10 20q2 3 4 0M12 2v1"/></svg></button>
+</div>
+<div id="news" class="glass" hidden>
+<strong>Уведомления</strong><button aria-label="Закрыть уведомления" id="dismiss">×</button>
+<a href="?train=ed4m#model"><img src="ed0.webp" alt=""><span>Добавлен новый электропоезд — ЭД4М<b>Открыть ЭД4М →</b></span></a>
+</div>
+<div id="garland" hidden></div></header>
+<div id="snow" aria-hidden="true"></div>
+<main id="model" class="wrap">
+<div id="gallery" class="glass">
+<div class="railway" aria-label="Выбор электропоезда"><a id="ep" href="?train=ep2d#model">ЭП2Д</a><a id="ed" href="?train=ed4m#model">ЭД4М<i></i></a></div>
+<div class="options">
+<button id="toggle" aria-pressed="true">Метки<span></span></button>
+<button class="round" id="full" aria-label="Развернуть галерею" title="Развернуть галерею"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div class="intro">
+<small>Электропоезд</small>
+<h1 class="series"></h1>
+<p>Пригородный электропоезд <br>постоянного тока</p>
+<button id="main3d" class="primary"><svg viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5l10 5.6 10-5.6M12 13v10"/></svg>3D-модель</button>
+</div>
+<div id="stage">
+<div id="frame"><img draggable="false" id="photo" alt=""><div id="pins"></div></div>
+</div>
+<div class="bottom">
+<div id="paging"><button aria-label="Предыдущий ракурс" class="round" onclick="show(index-1)"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button aria-label="Следующий ракурс" class="round" onclick="show(index+1)"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<div class="caption" aria-live="polite"><small id="counter"></small><strong id="title"></strong></div></div>
+<div id="dots"></div>
+<div id="tools"><button aria-label="Уменьшить" onclick="zoom(z-.25)">−</button><span id="zoom">100%</span><button aria-label="Увеличить" onclick="zoom(z+.25)">+</button><i></i><button aria-label="Сбросить масштаб" onclick="zoom(1)"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg></button></div>
+</div></div>
+<div id="quick"></div>
+<section id="facts"><small class="series"></small><h2>Основные факты</h2><div class="grid" id="cards"></div></section>
+<section id="device"><small>Разборка и сборка</small><h2>Устройство <span class="series"></span></h2><p>Выберите узел, чтобы разобрать его на части и собрать заново.</p><div class="grid" id="parts"></div>
+<h2 id="spec">Технические характеристики</h2><dl></dl>
+<div id="sources" hidden>¹ Данные базового состава из <a href="https://scbist.com/scb/uploaded/182187_1747886989.pdf#page=10" target="_blank" rel="noopener">руководства ЭД4М</a>. См. также <a href="https://trainfoto.ru/vehicle/39631/" target="_blank" rel="noopener">карточку № 0431</a> и публикации ТМХ о <a href="https://tmholding.ru/media/events/4839.html" target="_blank" rel="noopener">выпуске серии</a> и <a href="https://tmholding.ru/media/events/4919.html" target="_blank" rel="noopener">модернизации</a>.</div></section>
+<section id="manual"><small>Учебник · 27 глав</small><h2>Подробно об <span class="series"></span></h2><input id="search" type="search" placeholder="Поиск по учебнику" aria-label="Поиск по учебнику"><div id="chapters"></div><p id="empty" hidden>Ничего не найдено. Попробуйте другое слово.</p></section>
+<section id="team"><h2>Вклад в разработку</h2><div class="names"><strong>Степан ≈ 80%</strong><strong>Михаил ≈ 20%</strong></div><div class="bar"></div></section>
+<footer><div class="foot"><a href="https://donatepay.ru/don/1546672" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z"/></svg>Поддержать разработчиков</a><button id="replay">Заставка проекта ↗</button></div>
+EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
+<a id="epSource" href="https://ep2d-interactive-3d-ezt3.bolt.host/">Источник фотографий и учебных материалов ↗</a>
+<span id="edSource" hidden>Фотографии кабины из материалов проекта · 3DFAB.RU · Dessving</span>
+<p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></footer></main>
+<dialog id="unitDialog" aria-labelledby="unit"><button id="close" aria-label="Закрыть">×</button><div class="inside"><div id="scene"><span>Перетащите для вращения · Нажмите на деталь</span><div id="reference" hidden><img alt="Фотография реального узла"><div id="angles"><button onclick="photoStep(-1)" aria-label="Предыдущий ракурс">‹</button><strong id="angle">1 / 5</strong><button onclick="photoStep(1)" aria-label="Следующий ракурс">›</button></div><a id="credit" href="https://commons.wikimedia.org/wiki/File:EP2D-0002_side_and_motor_bogie.jpg" target="_blank" rel="noopener">© Трансмашхолдинг · Андрей Замахин ↗</a></div>
+<div id="pins3d"></div><button id="marks" aria-pressed="true" hidden>Метки</button><div id="controls"><button id="panel" onclick="dashboard()">3D-пульт</button><button id="original">Фото</button><button aria-label="Уменьшить модель" onclick="scaleModel(.8)">−</button><button aria-label="Увеличить модель" onclick="scaleModel(1.25)">+</button><button onclick="home()">Сброс</button><button id="export" title="Сохранить ракурс 2048 × 2048">↓ PNG</button></div></div><aside><small id="number"></small><h2 id="unit"></h2><p id="desc"></p><button id="reverse" hidden></button><div id="help" hidden><div id="choices"></div><div class="explanation" aria-live="polite"><h3 id="partTitle"></h3><p id="explain"></p><button id="focusPart" onclick="locate()">Рассмотреть в 3D ↗</button></div><p class="note">Расположение манометров и показания стрелок условные. <a target="_blank" rel="noopener" href="https://scbist.com/xx2/51958-09-2018-pnevmaticheskoe-tormoznoe-oborudovanie-elektropoezda-ep2d.html">Описание тормозного оборудования ↗</a></p></div><button id="all"></button><div id="list"></div><p class="note">Визуальная реконструкция. Размеры и скрытые элементы приблизительны.</p><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></aside></div></dialog>
+
+<dialog id="sketch" aria-label="ЭД4М-0431 в Sketchfab">
+<div><strong>ЭД4М-0431</strong><button aria-label="Закрыть модель" class="round" onclick="this.closest('dialog').close()">×</button></div>
+<iframe title="поезд РЖД ЭД4М-0431" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+<div><span><a href="https://sketchfab.com/3d-models/4-0431-43c433d5c9df4b6fb6432ded7e4792a2" target="_blank" rel="noopener">Sketchfab ↗</a> · <a href="https://sketchfab.com/tnikita" target="_blank" rel="noopener">Ford mondeo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span><button id="local">Разобрать вагон в 3D →</button></div>
+</dialog>
+<script src="welcome.js?v=ed4m"></script>
+<script src="data.js?v=ed4m"></script>
+<script src="ed-data.js?v=ed4m"></script>
+<script src="ui.js?v=ed4m"></script>
+<script src="three.min.js?v=ed4m"></script>
+<script src="materials.js?v=ed4m"></script>
+<script src="console.js?v=ed4m"></script>
+<script src="details.js?v=ed4m"></script>
+<script src="raster.js?v=ed4m"></script>
+<script src="ed-model.js?v=ed4m"></script>
+<script src="ed-cab.js?v=ed4m"></script>
+<script src="guide.js?v=ed4m"></script>
+<script src="model.js?v=ed4m"></script>
+</body></html>
