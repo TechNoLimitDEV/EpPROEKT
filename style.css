@@ -319,3 +319,5 @@ aside b,#focusPart,.cabRow button:last-child,#list .cabRow button:first-child:ho
  .glass{--glint:radial-gradient(340px circle at var(--light-x,-400px) var(--light-y,-400px),#ffffff68,transparent)}
  #gallery:hover{background-image:var(--glint),radial-gradient(ellipse at 52% 42%,#fffffffa 0%,#ecf7ff8f 53%,transparent 76%),linear-gradient(116deg,#ffffffb5,#f4fbff7a 50%,#ebf3ff68)}
 }
+#sketchLink button{color:var(--blue);font-size:14px;font-weight:650;margin-top:12px}
+@media(min-width:391px) and (max-width:430px){#dots{gap:4px}#dots button{width:10.45vw}}

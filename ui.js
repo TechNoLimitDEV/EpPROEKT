@@ -93,7 +93,10 @@ document.addEventListener('keydown',e=>{
 })
 const sketch=$('#sketch')
 $('#main3d').onclick=()=>{
- if(!isED)return openUnit(0)
+ if(!isED||!render)return openUnit(0)
+ showSketch()
+}
+function showSketch(){
  sketch.showModal()
  sketch.querySelector('iframe').src='https://sketchfab.com/models/43c433d5c9df4b6fb6432ded7e4792a2/embed?autostart=1'
 }

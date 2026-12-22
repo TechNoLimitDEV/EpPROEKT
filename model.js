@@ -3,7 +3,12 @@ world.add(root,new T.HemisphereLight(0xffffff,0x8794a2,2))
 let back=new T.DirectionalLight(0xc9dfff,1.4);back.position.set(-5,3,-4);world.add(back);let sun=new T.DirectionalLight(0xfff9ed,2.1);sun.position.set(4,8,6);world.add(sun)
 camera.position.z=30
 let render,canvas,groups=[],active,drag,dirty=true,span
-try{render=new T.WebGLRenderer({antialias:true,alpha:true});render.setPixelRatio(1);canvas=render.domElement}catch{canvas=document.createElement('canvas')}
+canvas=document.createElement('canvas')
+try{
+ const options={antialias:true,alpha:true}
+ const context=canvas.getContext('webgl2',options)||canvas.getContext('webgl',options)
+ if(context)render=new T.WebGLRenderer({canvas,context,...options})
+}catch{canvas=document.createElement('canvas')}
 view.append(canvas)
 canvas.setAttribute('aria-label','Разборная модель узла')
 const steel=0x8493a3,black=0x27323f,red=0xe34521,white=0xe1e6eb,gold=0xffad17,glass=0x416582
@@ -97,6 +102,7 @@ else{make(i);refine(i)}
 base=[10.4,9.7,9.7,6.6,6.6,9,6.95,8.35,7.3,5.6,6.2,5.6,5.6,5.8][i]
 if(isED&&i<3)base=11.6
 span=base;spread=0
+$('#sketchLink').hidden=!isED||i!==0;$('#noGL').hidden=!!render
 $('#unit').textContent=units[i].name;$('#desc').textContent=units[i].text
 $('#number').textContent=series+' · 3D · Деталей: '+groups.length
 $('#panel').hidden=!guided();$('#original').hidden=!(guided()||i===5&&!isED);$('#reference').hidden=true

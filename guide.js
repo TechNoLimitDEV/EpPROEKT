@@ -80,16 +80,28 @@ function placeMarks(){
  if(!guided())return
  let isPhoto=!$('#reference').hidden
  let W=view.clientWidth,H=view.clientHeight,points=positions[shotIndex],S=Math.min(W/1536,H/points[0])
- let nodes=$('#pins3d').children
+ let nodes=$('#pins3d').children,used=[]
  for(let j=0;j<keyParts.length;j++){
  let [name,,point,photo]=keyParts[j],node=nodes[j],g=groups.find(g=>g.name===name)
  let p=new T.Vector3(...point).applyMatrix4(g.matrixWorld).project(camera)
  let x=isPhoto?W/2+(points[j+1][0]-768)*S:(1+p.x)*W/2
  let y=isPhoto?H/2+(points[j+1][1]-points[0]/2)*S:(1-p.y)*H/2
- let delta=current===13?(j%2?1:-1):[0,1,5].includes(j)?1:-1
+ let delta=[0,1,5].includes(j)?1:-1
  let dx=[-12,12,0,-15,15,7][j]
  let dy=delta*(isPhoto?Math.max(28,S*81):Math.min(90,Math.max(31,W*magnify*.036)))
- if(y+dy<17||y+dy>H-17)dy=-dy;dx=Math.max(16-x,Math.min(W-16-x,dx));node.hidden=!marks||x<0||x>W||y<0||y>H
+ node.hidden=!marks||x<0||x>W||y<0||y>H
+ if(node.hidden)continue
+ if(current===13){
+  dx=[-1,-1,1,1,-1,1][j]*Math.max(32,Math.min(W*.1,85))
+  dy=0
+ }
+ const minY=W<440?47:60
+ for(const [a,b] of [[dx,dy],[dx,-dy],[-dx,dy],[36,0],[-36,0],[32,32],[-32,-32],[0,56],[0,-56]]){
+  const u=Math.max(16,Math.min(W-16,x+a)),v=Math.max(minY,Math.min(H-21,y+b))
+  dx=u-x;dy=v-y
+  if(Math.hypot(dx,dy)>19&&used.every(([l,t])=>Math.hypot(l-u,t-v)>32))break
+ }
+ used.push([x+dx,y+dy])
  node.style.left=x+'px';node.style.top=y+'px'
  node.style.setProperty('--dx',dx+'px');node.style.setProperty('--dy',dy+'px')
  node.style.setProperty('--len',Math.hypot(dx,dy)+'px');node.style.setProperty('--ang',Math.atan2(-dx,dy)+'rad')
