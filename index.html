@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="portal.css?v=community2"><script src="portal-config.js?v=community2"></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ep-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ep-icon.svg"><link rel="stylesheet" href="community.css?v=2">
 <link rel="stylesheet" href="selftest.css?v=1">
+<link rel="stylesheet" href="vl80k.css?v=1">
 </head><body>
 <div class="sky" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="clearPaper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -18 -18 -18 52.1 0"/></filter></defs></svg>
@@ -62,7 +63,7 @@
 <div id="portalTools" class="wrap"><label for="portalTheme">Цвет интерфейса</label><select id="portalTheme" aria-label="Цвет интерфейса"><option value="blue">Ледяной синий</option><option value="violet">Аметист</option><option value="mint">Мята</option><option value="amber">Янтарь</option><option value="rose">Розовый кварц</option></select><a class="portal-btn" href="#epSelftest">Проверь себя</a><button type="button" onclick="document.getElementById('portalGame').scrollIntoView({behavior:'smooth'})">Викторина</button><span id="portalAccount" hidden><strong id="portalAccountName"></strong> <button type="button" id="portalLogout" style="display:inline-flex">Выйти</button></span><button type="button" id="portalAdmin" hidden>Админ-панель</button></div>
 <main id="model" class="wrap">
 <div id="gallery" class="glass">
-<div class="railway" aria-label="Выбор электропоезда"><a id="ep" href="?train=ep2d&amp;v=431r2#model">ЭП2Д</a><a id="ed" href="?train=ed4m&amp;v=431r2#model">ЭД4М<i></i></a></div>
+<div class="railway" aria-label="Выбор электропоезда"><a id="ep" href="?train=ep2d&amp;v=431r2#model">ЭП2Д</a><a id="ed" href="?train=ed4m&amp;v=431r2#model">ЭД4М<i></i></a><a id="vl" href="?train=vl80k#model">ВЛ80К</a></div>
 <div class="options">
 <button id="toggle" aria-pressed="true">Метки<span></span></button>
 <button class="round" id="full" aria-label="Развернуть галерею" title="Развернуть галерею"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
@@ -83,6 +84,28 @@
 <div id="dots"></div>
 <div id="tools"><button aria-label="Уменьшить" onclick="zoom(z-.25)">−</button><span id="zoom">100%</span><button aria-label="Увеличить" onclick="zoom(z+.25)">+</button><i></i><button aria-label="Сбросить масштаб" onclick="zoom(1)"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg></button></div>
 </div></div>
+<div id="vlPage" class="vl-page" hidden>
+<section id="vlHero" class="glass vl-hero" aria-label="3D-галерея ВЛ80К">
+<div class="vl-top"><div class="vl-tabs" aria-label="Выбор подвижного состава"><a href="?train=ep2d#model">ЭП2Д</a><a href="?train=ed4m#model">ЭД4М</a><a href="?train=vl80k#model" aria-current="page">ВЛ80К</a></div><div class="vl-controls"><button type="button" class="portal-btn" id="vlMarks" aria-pressed="true">Метки</button><button type="button" class="portal-btn" id="vlFull" aria-pressed="false">На весь экран</button></div></div>
+<div class="vl-intro"><small>Грузовой электровоз</small><h1>ВЛ80К</h1><p>Магистральный электровоз переменного тока · 25 кВ</p></div>
+<div class="vl-view-area"><model-viewer id="vlViewer" alt="Трёхмерная модель одной секции электровоза ВЛ80К" camera-controls touch-action="pan-y" shadow-intensity="0.8" environment-image="neutral" exposure="1" camera-orbit="35deg 74deg 105%" min-camera-orbit="auto 5deg 15%" max-camera-orbit="auto 175deg 220%" interaction-prompt="none">
+<button type="button" class="vl-hotspot" slot="hotspot-roof" data-position="-4.86m 5m 0m" data-normal="0m 1m 0m" data-vl-part="0" aria-label="Токоприёмник">1</button>
+<button type="button" class="vl-hotspot" slot="hotspot-bogie" data-position="3.62m 0.75m 1.5m" data-normal="0m 0m 1m" data-vl-part="1" aria-label="Тележка">2</button>
+<button type="button" class="vl-hotspot" slot="hotspot-coupler" data-position="-8m 0.85m 0m" data-normal="-1m 0m 0m" data-vl-part="2" aria-label="Автосцепка">3</button>
+<button type="button" class="vl-hotspot" slot="hotspot-body" data-position="0m 2.75m 1.5m" data-normal="0m 0m 1m" data-vl-part="3" aria-label="Кузов">4</button>
+</model-viewer><div class="vl-load" id="vlState" role="status"><strong id="vlStateTitle">ВЛ80К · 3D-модель</strong><p id="vlStatus">Модель откроется после входа в профиль.</p><button type="button" class="portal-btn" id="vlRetry">Повторить загрузку</button><button type="button" class="portal-btn solid" id="vlLocalButton">Открыть GLB с устройства</button><input class="vl-local-file" id="vlLocal" type="file" accept=".glb,model/gltf-binary" tabindex="-1" aria-label="Локальный файл модели"></div></div>
+<div class="vl-bottom"><div id="vlViews" class="vl-views" aria-label="Ракурсы модели"><button type="button" aria-pressed="true">Общий вид</button><button type="button" aria-pressed="false">Сбоку</button><button type="button" aria-pressed="false">Торец 1</button><button type="button" aria-pressed="false">Торец 2</button><button type="button" aria-pressed="false">Сверху</button></div><div class="vl-controls"><button type="button" class="portal-btn" id="vlRotate" aria-pressed="false">Автовращение</button><button type="button" class="portal-btn" id="vlReset">Сброс вида</button></div></div><p class="portal-note" id="vlFocus">Перетащите для вращения · Колесо или жест для масштаба</p>
+</section>
+<section id="vlFacts" class="vl-section"><small>ВЛ80К</small><h2>Основные факты</h2><div class="vl-grid">
+<div class="glass portal-card vl-fact"><small>Напряжение</small><strong>25 кВ</strong><p>Переменный ток, 50 Гц.</p></div><div class="glass portal-card vl-fact"><small>Назначение</small><strong>Грузовой</strong><p>Магистральные железные дороги.</p></div><div class="glass portal-card vl-fact"><small>Секционность</small><strong>2</strong><p>У реального электровоза две секции. В загруженной 3D-модели представлена одна.</p></div>
+</div></section>
+<section id="vlDevice" class="vl-section"><small>Интерактивное устройство</small><h2>Основные узлы ВЛ80К</h2><p>Нажмите на карточку или метку, чтобы приблизить соответствующую область модели.</p><div class="vl-grid">
+<button type="button" class="glass portal-card vl-unit" data-vl-part="0"><small>01 · Крыша</small><h3>Токоприёмник</h3><p>Подводит электрическую энергию от контактного провода к оборудованию электровоза.</p></button>
+<button type="button" class="glass portal-card vl-unit" data-vl-part="1"><small>02 · Механика</small><h3>Тележки и колёсные пары</h3><p>Воспринимают нагрузку кузова, обеспечивают движение и передачу тягового усилия.</p></button>
+<button type="button" class="glass portal-card vl-unit" data-vl-part="2"><small>03 · Сцепление</small><h3>Автосцепка</h3><p>Соединяет подвижной состав и передаёт продольные усилия.</p></button>
+<button type="button" class="glass portal-card vl-unit" data-vl-part="3"><small>04 · Кузов</small><h3>Кузов и вентиляция</h3><p>Размещает оборудование и обеспечивает его защиту; боковые жалюзи связаны с воздухообменом.</p></button>
+</div><h2>Технические характеристики</h2><dl><dt>Тип</dt><dd>Грузовой электровоз переменного тока</dd><dt>Номинальное напряжение сети</dt><dd>25 000 В</dd><dt>Частота</dt><dd>50 Гц</dd><dt>Масса двухсекционного электровоза (с 2/3 запаса песка, по руководству)</dt><dd>184 т</dd><dt>Конструкционная скорость</dt><dd>110 км/ч</dd><dt>Количество секций реального электровоза</dt><dd>2</dd></dl><p class="vl-source">Сведения о серии: <a href="https://poezdvl.com/vl80k/vl80k_1.html" target="_blank" rel="noopener noreferrer">руководство ВЛ80К</a> · <a href="https://railtrain.pro/vl80k" target="_blank" rel="noopener noreferrer">справочник</a>. Модель не предназначена для эксплуатационных измерений. Режим кабины отсутствует.</p></section>
+</div>
 <div id="quick"></div>
 <section id="facts"><small class="series"></small><h2>Основные факты</h2><div class="grid" id="cards"></div></section>
 <section id="device"><small>Разборка и сборка</small><h2>Устройство <span class="series"></span></h2><p>Выберите узел, чтобы разобрать его на части и собрать заново.</p><div class="grid" id="parts"></div>
@@ -106,7 +129,7 @@
 EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
 <a id="epSource" href="https://ep2d-interactive-3d-ezt3.bolt.host/">Источник фотографий и учебных материалов ↗</a>
 <span id="edSource" hidden>Фотографии кабины из материалов проекта · 3DFAB.RU · Dessving<br>Модель <a href="https://sketchfab.com/3d-models/4-0431-43c433d5c9df4b6fb6432ded7e4792a2" target="_blank" rel="noopener">ЭД4М-0431 ↗</a> · <a href="https://sketchfab.com/tnikita" target="_blank" rel="noopener">Ford mondeo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Для сайта подготовлены текстуры, разборка вагона и детализация пульта.</span>
-<p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></footer></main>
+<span id="vlFooter" hidden>ВЛ80К: исходный GLB предоставлен автором проекта. Автор модели по имени исходного файла — kaban Baltija (лицензия не подтверждена).</span><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></footer></main>
 <dialog id="unitDialog" aria-labelledby="unit"><button id="close" aria-label="Закрыть">×</button><div class="inside"><div id="scene"><span>Перетащите для вращения · Нажмите на деталь</span><div id="reference" hidden><img alt="Фотография реального узла"><div id="angles"><button onclick="photoStep(-1)" aria-label="Предыдущий ракурс">‹</button><strong id="angle">1 / 5</strong><button onclick="photoStep(1)" aria-label="Следующий ракурс">›</button></div><a id="credit" href="https://commons.wikimedia.org/wiki/File:EP2D-0002_side_and_motor_bogie.jpg" target="_blank" rel="noopener">© Трансмашхолдинг · Андрей Замахин ↗</a></div>
 <div id="pins3d"></div><button id="marks" aria-pressed="true" hidden>Метки</button><div id="controls"><button id="panel" onclick="dashboard()">3D-пульт</button><button id="original">Фото</button><button aria-label="Уменьшить модель" onclick="scaleModel(.8)">−</button><button aria-label="Увеличить модель" onclick="scaleModel(1.25)">+</button><button onclick="home()">Сброс</button><button id="export" title="Сохранить ракурс 2048 × 2048">↓ PNG</button></div></div><aside><small id="number"></small><h2 id="unit"></h2><p id="desc"></p><button id="enterCab" hidden></button><button id="driver" onclick="driverView()" hidden>С места машиниста ↗</button><button id="reverse" hidden></button><div id="help" hidden><div id="choices"></div><div class="explanation" aria-live="polite"><h3 id="partTitle"></h3><p id="explain"></p><button id="focusPart" onclick="locate()">Рассмотреть в 3D ↗</button></div><p class="note">Расположение манометров и показания стрелок условные. <a target="_blank" rel="noopener" href="https://scbist.com/xx2/51958-09-2018-pnevmaticheskoe-tormoznoe-oborudovanie-elektropoezda-ep2d.html">Описание тормозного оборудования ↗</a></p></div><button id="all"></button><div id="list"></div><p class="note">Визуальная реконструкция. Размеры и скрытые элементы приблизительны.</p><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></aside></div></dialog>
 
@@ -130,5 +153,5 @@ EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
 <script src="ed-cab.js?v=ed431r2"></script>
 <script src="guide.js?v=ed431r2"></script>
 <script src="model.js?v=ed431r2"></script>
-<script src="selftest-bank.js?v=1"></script><script src="selftest.js?v=1"></script><script src="community.js?v=2"></script><script src="portal.js?v=community2"></script>
+<script src="selftest-bank.js?v=1"></script><script src="selftest.js?v=1"></script><script src="vl80k.js?v=1"></script><script src="community.js?v=vl80k1"></script><script src="portal.js?v=community2"></script>
 </body></html>
