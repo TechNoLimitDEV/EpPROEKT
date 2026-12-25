@@ -11,11 +11,11 @@ let client=null,user=null,registration=false,busy=false,profile=null,admin=false
 const message=(s)=>{status.textContent=s||""};
 const gateMode=mode=>{document.documentElement.classList.toggle("ep-gated",mode!=="none");gate.hidden=mode==="none";authForm.hidden=mode!=="auth";surveyForm.hidden=mode!=="survey";profileForm.hidden=mode!=="profile";by("portalAuthTitle").textContent=({auth:"Вход в EpPROEKT",survey:"Настроим маршрут",profile:"Ваш профиль",loading:"Подключаемся",error:"Нет подключения"})[mode]||"";message("");};
 const surveyOptions=["learn","explore","review","play","skip"];
-function authMode(signup){registration=signup;by("portalAuthTitle").textContent=signup?"Создать аккаунт":"Вход в EpPROEKT";by("portalSubmit").textContent=signup?"Зарегистрироваться":"Войти";by("portalSwitch").textContent=signup?"Уже есть аккаунт":"Создать аккаунт";by("portalPassword").autocomplete=signup?"new-password":"current-password";message("")}
+function authMode(signup){registration=signup;by("epRegistrationNameLabel").hidden=!signup;by("epRegistrationName").required=signup;by("epRegistrationName").disabled=!signup;by("portalAuthTitle").textContent=signup?"Создать аккаунт":"Вход в EpPROEKT";by("portalSubmit").textContent=signup?"Зарегистрироваться":"Войти";by("portalSwitch").textContent=signup?"Уже есть аккаунт":"Создать аккаунт";by("portalPassword").autocomplete=signup?"new-password":"current-password";message("")}
 by("portalSwitch").onclick=()=>authMode(!registration);
 const rpc=async(name,args={})=>{const {data,error}=await client.rpc(name,args);if(error)throw error;return data};
 const errors={invalid_credentials:"Неверная почта или пароль.",email_not_confirmed:"Подтвердите адрес электронной почты.",weak_password:"Используйте более сложный пароль.",over_email_send_rate_limit:"Слишком много запросов. Попробуйте позже.",23505:"Этот логин уже занят."};
-const errorText=e=>errors[e?.code]||"Не удалось выполнить действие. Проверьте данные и попробуйте ещё раз.";
+const errorText=e=>e?.message==="Invalid username"?"Ник: 3–20 латинских букв, цифр или подчёркиваний.":errors[e?.code]||"Не удалось выполнить действие. Проверьте данные и попробуйте ещё раз.";
 function publicMode(){by("portalAccount").hidden=true;by("portalAdmin").hidden=true;by("portalLeaderboardCaption").textContent="Локальный результат · общий рейтинг появится после подключения аккаунтов.";if(!read("survey"))gateMode("survey");else gateMode("none");renderDemo()}
 async function connect(){
  gateMode("loading");
@@ -34,10 +34,11 @@ async function enter(u){
  try{
   const {data,error}=await client.from("ep_profiles").select("username,survey,role,verified").eq("id",u.id).maybeSingle();if(error)throw error;
   profile=data;by("portalAccount").hidden=false;by("portalAccountName").textContent=data?.username||"Аккаунт";
-  if(!profile){gateMode("profile");return}
+  if(!profile){const preferred=u.user_metadata?.preferred_username;by("portalUsername").value=typeof preferred==="string"&&/^[A-Za-z0-9_]{3,20}$/.test(preferred)?preferred:"";gateMode("profile");return}
   if(!profile.survey){gateMode("survey");return}
   admin=await rpc("ep_is_admin");
   gateMode("none");by("portalAdmin").hidden=!admin;by("portalLeaderboardCaption").textContent="Общий рейтинг по результатам викторины.";
+  window.epRefreshLeaderboard=loadBoard;
   window.epCommunityProfile=async()=>{const {data,error}=await client.from("ep_profiles").select("username,survey,role,verified").eq("id",user.id).single();if(error)throw error;return data};
   window.epModelEnter?.(client,rpc,admin);
   await Promise.allSettled([loadBoard(),loadQuiz(),window.epCommunityEnter?.(rpc,profile,admin)]);
@@ -47,7 +48,7 @@ authForm.onsubmit=async e=>{
  e.preventDefault();if(busy||!client)return;busy=true;by("portalSubmit").disabled=true;
  try{
   const email=by("portalEmail").value.trim(),password=by("portalPassword").value;
-  const result=registration?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});
+  const result=registration?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{preferred_username:by("epRegistrationName").value.trim()}}}):await client.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
   by("portalPassword").value="";
   if(result.data.session&&result.data.user)await enter(result.data.user);
