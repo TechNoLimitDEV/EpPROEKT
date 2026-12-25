@@ -25,7 +25,7 @@ async function connect(){
   client=window.supabase.createClient(config.url,config.key);
   const {data,error}=await client.auth.getUser();
   if(error||!data.user){gateMode("auth");authMode(false)}else await enter(data.user);
-  client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){window.epCommunityExit?.();user=null;profile=null;admin=false;by("portalAdmin").hidden=true;by("portalAccount").hidden=true;gateMode("auth");authMode(false)}});
+  client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){window.epCommunityExit?.();window.epModelExit?.();user=null;profile=null;admin=false;by("portalAdmin").hidden=true;by("portalAccount").hidden=true;gateMode("auth");authMode(false)}});
  }catch(e){gateMode("error");message("Сервис аккаунтов недоступен. Обновите страницу позже.");}
 }
 async function enter(u){
@@ -39,6 +39,7 @@ async function enter(u){
   admin=await rpc("ep_is_admin");
   gateMode("none");by("portalAdmin").hidden=!admin;by("portalLeaderboardCaption").textContent="Общий рейтинг по результатам викторины.";
   window.epCommunityProfile=async()=>{const {data,error}=await client.from("ep_profiles").select("username,survey,role,verified").eq("id",user.id).single();if(error)throw error;return data};
+  window.epModelEnter?.(client,rpc,admin);
   await Promise.allSettled([loadBoard(),loadQuiz(),window.epCommunityEnter?.(rpc,profile,admin)]);
  }catch(e){gateMode("error");message("Не удалось загрузить профиль. Проверьте подключение базы данных.")}
 }
