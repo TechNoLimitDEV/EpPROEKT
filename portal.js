@@ -25,20 +25,21 @@ async function connect(){
   client=window.supabase.createClient(config.url,config.key);
   const {data,error}=await client.auth.getUser();
   if(error||!data.user){gateMode("auth");authMode(false)}else await enter(data.user);
-  client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){user=null;profile=null;admin=false;by("portalAdmin").hidden=true;by("portalAccount").hidden=true;gateMode("auth");authMode(false)}});
+  client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){window.epCommunityExit?.();user=null;profile=null;admin=false;by("portalAdmin").hidden=true;by("portalAccount").hidden=true;gateMode("auth");authMode(false)}});
  }catch(e){gateMode("error");message("Сервис аккаунтов недоступен. Обновите страницу позже.");}
 }
 async function enter(u){
  user=u;
  if(!u.email_confirmed_at){await client.auth.signOut();gateMode("auth");message("Подтвердите адрес почты перед входом.");return}
  try{
-  const {data,error}=await client.from("ep_profiles").select("username,survey").eq("id",u.id).maybeSingle();if(error)throw error;
+  const {data,error}=await client.from("ep_profiles").select("username,survey,role,verified").eq("id",u.id).maybeSingle();if(error)throw error;
   profile=data;by("portalAccount").hidden=false;by("portalAccountName").textContent=data?.username||"Аккаунт";
   if(!profile){gateMode("profile");return}
   if(!profile.survey){gateMode("survey");return}
-  gateMode("none");
-  admin=await rpc("ep_is_admin");by("portalAdmin").hidden=!admin;by("portalLeaderboardCaption").textContent="Общий рейтинг по результатам викторины.";
-  await Promise.all([loadBoard(),loadQuiz()]);
+  admin=await rpc("ep_is_admin");
+  gateMode("none");by("portalAdmin").hidden=!admin;by("portalLeaderboardCaption").textContent="Общий рейтинг по результатам викторины.";
+  window.epCommunityProfile=async()=>{const {data,error}=await client.from("ep_profiles").select("username,survey,role,verified").eq("id",user.id).single();if(error)throw error;return data};
+  await Promise.allSettled([loadBoard(),loadQuiz(),window.epCommunityEnter?.(rpc,profile,admin)]);
  }catch(e){gateMode("error");message("Не удалось загрузить профиль. Проверьте подключение базы данных.")}
 }
 authForm.onsubmit=async e=>{
@@ -54,7 +55,7 @@ authForm.onsubmit=async e=>{
 };
 profileForm.onsubmit=async e=>{
  e.preventDefault();if(busy||!user)return;busy=true;
- try{await rpc("ep_create_profile",{p_username:by("portalUsername").value.trim()});await enter(user)}catch(err){message(errorText(err))}finally{busy=false}
+ try{await rpc("ep_create_profile",{p_username:by("portalUsername").value.trim()});await rpc("ep_set_role",{p_role:by("epSignupRole").value});await enter(user)}catch(err){message(errorText(err))}finally{busy=false}
 };
 surveyForm.onsubmit=async e=>{
  e.preventDefault();if(busy)return;const v=by("portalPurpose").value;if(!surveyOptions.includes(v)){message("Выберите вариант.");return}
@@ -95,5 +96,5 @@ by("portalAdmin").onclick=async()=>{
  }catch{by("portalAdminStatus").textContent="Нет доступа или ошибка подключения."}
 };
 by("portalAdminClose").onclick=()=>by("portalAdminDialog").close();
-if(active)connect();else publicMode();
+if(active)connect();else{gateMode("error");message("Сервис аккаунтов временно недоступен.");}
 })();
