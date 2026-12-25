@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "EpPROEKT — Электропоезда",
+  "short_name": "EpPROEKT",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e6f2ff",
+  "theme_color": "#0961e8",
+  "icons": [
+    {
+      "src": "ep-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "ep-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
