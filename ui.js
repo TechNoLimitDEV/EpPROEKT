@@ -8,7 +8,7 @@ const series=isED?'ЭД4М':'ЭП2Д'
 const [photos,facts,units,spec,book]=isED?edData:epData
 document.title=(isED?'ЭД4М-0431':series)+' · EpPROEKT — устройство электропоезда'
 document.body.classList.toggle('ed',isED)
-document.querySelectorAll('.series').forEach(el=>el.textContent=series)
+document.querySelectorAll('#gallery .series, #facts .series, #device .series, #manual .series, footer .series').forEach(el=>el.textContent=series)
 $(isED?'#ed':'#ep').setAttribute('aria-current','page')
 $('#epSource').hidden=isED
 $('#edSource').hidden=$('#sources').hidden=!isED
@@ -101,7 +101,7 @@ const quick=isED?[[7,'Кабина машиниста','cab-wide.webp'],[13,'З�
 $('#quick').innerHTML=quick.map(([id,name,src])=>'<button class="glass" onclick="openUnit('+id+')"><img class="'+(id===7||id===13?'snapshot':'')+'" src="'+src+'" alt=""><span><small>'+icon(cube)+' 3D</small>'+name+'</span>'+icon('M6 18 18 6M6 6h12v12')+'</button>').join('')
 $('#cards').innerHTML=facts.map((f,i)=>'<article><small>'+series+' &nbsp; / &nbsp; '+String(i+1).padStart(2,'0')+'</small><h3>'+f.title+'</h3><p>'+f.text+'</p></article>').join('')
 $('#parts').innerHTML=units.map((u,i)=>'<button class="card" onclick="openUnit('+i+')"><small>'+u.tag+'</small><h3>'+u.name+'</h3><p>'+u.text+'</p><span class="more">'+icon(cube)+' &nbsp; Разобрать в 3D ↗</span></button>').join('')
-$('dl').innerHTML=spec.map(s=>'<dt>'+s.label+'</dt><dd>'+s.value+'</dd>').join('')
+$('#device > dl').innerHTML=spec.map(s=>'<dt>'+s.label+'</dt><dd>'+s.value+'</dd>').join('')
 $('#chapters').innerHTML=book.map(c=>'<details><summary><b>'+String(c.number).padStart(2,'0')+'</b>'+c.title+'</summary><p>'+c.summary+'</p><ul>'+c.points.map(p=>'<li>'+p+'</li>').join('')+'</ul></details>').join('')
 onscroll=()=>{let a=[...document.querySelectorAll('nav a')],cur=a.filter(l=>$(l.hash).getBoundingClientRect().top<=144).pop();cur??=a[0];a.forEach(l=>l.classList.toggle('active',cur===l))};onscroll()
 
