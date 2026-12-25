@@ -8,7 +8,7 @@ document.querySelectorAll("nav a").forEach((a,i)=>{a.href=["#model","#vlFacts","
 const views=[["35deg 74deg 105%","auto auto auto"],["0deg 90deg 100%","auto auto auto"],["90deg 85deg 100%","auto auto auto"],["-90deg 85deg 100%","auto auto auto"],["0deg 18deg 110%","auto auto auto"]];
 let loaded=false,loading=false,objectURL=null,libPromise=null,chosen=0,markers=true,expanded=false;
 function setStatus(title,body,show=true){by("vlStateTitle").textContent=title;status.textContent=body;state.hidden=!show}
-function go(orbit,target,idx){viewer.cameraTarget=target;viewer.cameraOrbit=orbit;chosen=idx;by("vlViews").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===idx)));if(viewer.jumpCameraToGoal)viewer.jumpCameraToGoal()}
+function go(orbit,target,idx){viewer.setAttribute("camera-target",target);viewer.setAttribute("camera-orbit",orbit);chosen=idx;by("vlViews").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===idx)));if(viewer.jumpCameraToGoal)viewer.jumpCameraToGoal()}
 function view(i){if(views[i])go(...views[i],i)}
 by("vlViews").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>view(i));
 by("vlReset").onclick=()=>view(0);
