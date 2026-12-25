@@ -57,3 +57,9 @@ html.ep-gated body{overflow:hidden}
 @keyframes portalProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:650px){.portal-grid{grid-template-columns:1fr}.portal-card{padding:20px}#portalTools{justify-content:center}.portal-time span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#welcome{display:none!important}}
+
+#welcome .logotype{bottom:auto;line-height:1.05}
+#portalAdminDialog{width:min(560px,92vw);max-height:85dvh;padding:26px;color:var(--ink);background:#f4f9ff;overflow:auto}
+#portalAdminClose{margin-top:18px}
+#portalTools #portalAccount{display:flex;align-items:center;gap:7px;max-width:100%}
+#portalAccountName{overflow-wrap:anywhere}
