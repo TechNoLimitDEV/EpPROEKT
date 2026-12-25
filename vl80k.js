@@ -4,7 +4,13 @@ const by=id=>document.getElementById(id),active=new URLSearchParams(location.sea
 if(!active)return;
 const hero=by("vlHero"), viewer=by("vlViewer"), state=by("vlState"), status=by("vlStatus"), local=by("vlLocal"), localBtn=by("vlLocalButton"), retry=by("vlRetry"), section=by("vlPage");
 document.body.classList.add("vl80k-active");section.hidden=false;document.title="ВЛ80К · EpPROEKT — устройство электровоза";document.querySelector("footer .series").textContent="ВЛ80К";by("vlFooter").hidden=false;
-document.querySelectorAll("nav a").forEach((a,i)=>{a.href=["#model","#vlFacts","#vlDevice","#epSelftest"][i];if(i===3)a.textContent="Проверь себя"});
+document.querySelectorAll("nav a").forEach((a,i)=>{a.href=["#model","#vlFacts","#vlDevice","#vlManual"][i];if(i===3)a.textContent="Учебник"});
+const search=by("vlSearch"),chapters=[...by("vlChapters").querySelectorAll(".vl-chapter")];
+search.oninput=()=>{const q=search.value.toLocaleLowerCase("ru").trim().replaceAll("ё","е");chapters.forEach(c=>c.hidden=!c.textContent.toLocaleLowerCase("ru").replaceAll("ё","е").includes(q));by("vlEmpty").hidden=chapters.some(c=>!c.hidden)};
+for(const id of ["gallery","quick","facts","device","manual"]){const e=by(id);if(e)e.hidden=true}
+by("cabShortcut").hidden=true;
+document.body.classList.remove("ed");
+window.dispatchEvent(new Event("scroll"));
 const views=[["35deg 74deg 105%","auto auto auto"],["0deg 90deg 100%","auto auto auto"],["90deg 85deg 100%","auto auto auto"],["-90deg 85deg 100%","auto auto auto"],["0deg 18deg 110%","auto auto auto"]];
 let loaded=false,loading=false,objectURL=null,libPromise=null,chosen=0,markers=true,expanded=false;
 function setStatus(title,body,show=true){by("vlStateTitle").textContent=title;status.textContent=body;state.hidden=!show}
