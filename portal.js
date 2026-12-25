@@ -52,10 +52,6 @@ authForm.onsubmit=async e=>{
   else{authMode(false);message("Если регистрация прошла успешно, подтвердите почту по ссылке из письма, затем войдите.")}
  }catch(err){message(errorText(err))}finally{busy=false;by("portalSubmit").disabled=false}
 };
-by("portalReset").onclick=async()=>{
- const email=by("portalEmail").value.trim();if(!email||!by("portalEmail").checkValidity()){message("Введите адрес электронной почты.");return}
- try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+"?recover=1"});if(error)throw error;message("Если аккаунт существует, на почту будет отправлено письмо.")}catch(e){message(errorText(e))}
-};
 profileForm.onsubmit=async e=>{
  e.preventDefault();if(busy||!user)return;busy=true;
  try{await rpc("ep_create_profile",{p_username:by("portalUsername").value.trim()});await enter(user)}catch(err){message(errorText(err))}finally{busy=false}
