@@ -4,11 +4,12 @@
 <title>EpPROEKT — устройство электропоездов ЭП2Д и ЭД4М</title>
 <meta name="theme-color" content="#e1efff">
 <link rel="stylesheet" href="style.css?v=ed431r2">
+<link rel="stylesheet" href="portal.css?v=portal1"><script src="portal-config.js?v=portal1"></script>
 </head><body>
 <div class="sky" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="clearPaper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -18 -18 -18 52.1 0"/></filter></defs></svg>
 <div id="welcome" hidden>
-<div class="logotype">Ep<b>PROEKT</b></div>
+<div class="logotype">Ep<b>PROEKT</b></div><div class="portal-intro-sub">Электропоезда · интерактивное обучение</div><div class="portal-progress" aria-hidden="true"></div>
 <div class="rail">
 <svg id="express" viewBox="-50 0 1780 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -56,6 +57,7 @@
 </div>
 <div id="garland" hidden></div></header>
 <div id="snow" aria-hidden="true"></div>
+<div id="portalTools" class="wrap"><label for="portalTheme">Цвет интерфейса</label><select id="portalTheme" aria-label="Цвет интерфейса"><option value="blue">Ледяной синий</option><option value="violet">Аметист</option><option value="mint">Мята</option><option value="amber">Янтарь</option><option value="rose">Розовый кварц</option></select><button type="button" onclick="document.getElementById('portalGame').scrollIntoView({behavior:'smooth'})">Викторина</button><span id="portalAccount" hidden><strong id="portalAccountName"></strong> <button type="button" id="portalLogout" style="display:inline-flex">Выйти</button></span><button type="button" id="portalAdmin" hidden>Админ-панель</button></div>
 <main id="model" class="wrap">
 <div id="gallery" class="glass">
 <div class="railway" aria-label="Выбор электропоезда"><a id="ep" href="?train=ep2d&amp;v=431r2#model">ЭП2Д</a><a id="ed" href="?train=ed4m&amp;v=431r2#model">ЭД4М<i></i></a></div>
@@ -85,7 +87,15 @@
 <h2 id="spec">Технические характеристики</h2><dl></dl>
 <div id="sources" hidden>¹ Данные базового состава из <a href="https://scbist.com/scb/uploaded/182187_1747886989.pdf#page=10" target="_blank" rel="noopener">руководства ЭД4М</a>. См. также <a href="https://trainfoto.ru/vehicle/39631/" target="_blank" rel="noopener">карточку № 0431</a> и публикации ТМХ о <a href="https://tmholding.ru/media/events/4839.html" target="_blank" rel="noopener">выпуске серии</a> и <a href="https://tmholding.ru/media/events/4919.html" target="_blank" rel="noopener">модернизации</a>.</div></section>
 <section id="manual"><small>Учебник · 27 глав</small><h2>Подробно об <span class="series"></span></h2><input id="search" type="search" placeholder="Поиск по учебнику" aria-label="Поиск по учебнику"><div id="chapters"></div><p id="empty" hidden>Ничего не найдено. Попробуйте другое слово.</p></section>
-<section id="team"><h2>Вклад в разработку</h2><div class="names"><strong>Степан ≈ 80%</strong><strong>Михаил ≈ 20%</strong></div><div class="bar"></div></section>
+<section id="portalGame" class="portal-section" aria-labelledby="portalGameTitle"><small>Интерактив · 8 заданий</small><h2 id="portalGameTitle">Маршрут машиниста</h2><div class="portal-grid">
+<div class="glass portal-card"><h3 id="portalQuestion">Готовим викторину…</h3><div id="portalAnswers" class="portal-choices"></div><p id="portalQuizStatus" class="portal-status" role="status"></p><button type="button" id="portalNext" class="portal-btn solid" hidden>Следующий вопрос</button></div>
+<div class="glass portal-card"><h3>Рейтинг</h3><p id="portalLeaderboardCaption">Результаты викторины</p><table class="portal-table"><thead><tr><th>Игрок</th><th>Баллы</th></tr></thead><tbody id="portalBoard"></tbody></table><p class="portal-note">В общем рейтинге отображаются выбранный ник и баллы, без электронной почты.</p></div></div></section>
+<section id="projectProgress" class="portal-section" aria-labelledby="projectProgressTitle">
+<small>Результаты · проект и группа</small><h2 id="projectProgressTitle">Три месяца работы</h2>
+<div class="portal-grid">
+<div class="glass portal-card"><h3>Наш проект</h3><div class="portal-metric">3 мес.</div><p>Срок разработки учебного сайта</p><div class="portal-time" role="img" aria-label="Три месяца разработки"><span>Месяц 1</span><span>Месяц 2</span><span>Месяц 3</span></div><strong>Результат: работающий проект</strong></div>
+<div class="glass portal-card"><h3>Оформление теории в группе</h3><div class="portal-metric">0 / ≈25</div><p>Приступили к оформлению теоретической части, по данным авторов.</p><div class="portal-track" role="img" aria-label="По данным авторов, 0 из примерно 25 других участников начали оформление"><span style="width:0%"></span></div><strong>Не приступили — ≈25 человек</strong></div></div>
+<p class="portal-note">Данные предоставлены авторами проекта. Численность группы приблизительная; независимая проверка не проводилась.</p></section>
 <footer><div class="foot"><a href="https://donatepay.ru/don/1546672" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z"/></svg>Поддержать разработчиков</a><button id="replay">Заставка проекта ↗</button></div>
 EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
 <a id="epSource" href="https://ep2d-interactive-3d-ezt3.bolt.host/">Источник фотографий и учебных материалов ↗</a>
@@ -95,7 +105,12 @@ EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
 <div id="pins3d"></div><button id="marks" aria-pressed="true" hidden>Метки</button><div id="controls"><button id="panel" onclick="dashboard()">3D-пульт</button><button id="original">Фото</button><button aria-label="Уменьшить модель" onclick="scaleModel(.8)">−</button><button aria-label="Увеличить модель" onclick="scaleModel(1.25)">+</button><button onclick="home()">Сброс</button><button id="export" title="Сохранить ракурс 2048 × 2048">↓ PNG</button></div></div><aside><small id="number"></small><h2 id="unit"></h2><p id="desc"></p><button id="enterCab" hidden></button><button id="driver" onclick="driverView()" hidden>С места машиниста ↗</button><button id="reverse" hidden></button><div id="help" hidden><div id="choices"></div><div class="explanation" aria-live="polite"><h3 id="partTitle"></h3><p id="explain"></p><button id="focusPart" onclick="locate()">Рассмотреть в 3D ↗</button></div><p class="note">Расположение манометров и показания стрелок условные. <a target="_blank" rel="noopener" href="https://scbist.com/xx2/51958-09-2018-pnevmaticheskoe-tormoznoe-oborudovanie-elektropoezda-ep2d.html">Описание тормозного оборудования ↗</a></p></div><button id="all"></button><div id="list"></div><p class="note">Визуальная реконструкция. Размеры и скрытые элементы приблизительны.</p><p class="rights">© EpPROEKT. Проект защищён авторским правом. Показ проекта без разрешения владельцев запрещён.</p></aside></div></dialog>
 
 <dialog id="wait431" aria-labelledby="waitTitle"><img src="train0431/view-0.webp" width="216" height="144" alt=""><strong id="waitTitle" role="status">Загружаем ЭД4М-0431…</strong><button id="retry431" hidden>Повторить</button><button onclick="this.closest('dialog').close()">Закрыть</button></dialog>
-<script src="welcome.js?v=ed431r2"></script>
+<div id="portalGate" hidden role="region" aria-labelledby="portalAuthTitle"><div class="gate-card"><small>EpPROEKT · персональный маршрут</small><h2 id="portalAuthTitle">Подключаемся</h2>
+<form id="portalAuth" hidden><p>Вход по подтверждённой почте. После регистрации можно выбрать ник для рейтинга.</p><label>Электронная почта<input id="portalEmail" type="email" autocomplete="email" required maxlength="254"></label><label>Пароль<input id="portalPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label><button id="portalSubmit" class="portal-btn solid" type="submit">Войти</button><button type="button" id="portalSwitch" class="portal-btn">Создать аккаунт</button></form>
+<form id="portalProfile" hidden><p>Ник будет виден другим участникам в таблице результатов.</p><label>Логин профиля<input id="portalUsername" autocomplete="username" required minlength="3" maxlength="24" placeholder="Например, RailMaster"></label><button type="submit" class="portal-btn solid">Создать профиль</button><button type="button" class="portal-btn" onclick="document.getElementById('portalLogout').click()">Выйти</button></form>
+<form id="portalSurvey" hidden><p>Что вам интереснее сегодня? Это поможет понять, как развивать проект.</p><label>Выберите маршрут<select id="portalPurpose" required><option value="">Выберите вариант</option><option value="learn">Разобраться в устройстве поездов</option><option value="explore">Исследовать 3D-модели</option><option value="review">Познакомиться с учебным проектом</option><option value="play">Проверить знания</option><option value="skip">Предпочитаю не отвечать</option></select></label><p class="portal-note">Ответ сохраняется один раз. Авторы используют только сводную статистику; в режиме без аккаунтов ответ остаётся в браузере.</p><button class="portal-btn solid" type="submit">Продолжить</button></form><p id="portalGateStatus" class="portal-status" role="status" aria-live="polite"></p></div></div>
+<dialog id="portalAdminDialog" class="portal-card" aria-labelledby="portalAdminTitle"><h2 id="portalAdminTitle">Панель администратора</h2><p id="portalAdminStatus" role="status"></p><h3>Цели посещений</h3><table class="portal-table"><tbody id="portalAdminData"></tbody></table><button type="button" id="portalAdminClose" class="portal-btn">Закрыть</button></dialog>
+<script src="welcome.js?v=portal1"></script>
 <script src="data.js?v=ed431r2"></script>
 <script src="ed-data.js?v=ed431r2"></script>
 <script src="ui.js?v=ed431r2"></script>
@@ -109,4 +124,5 @@ EpPROEKT · Учебные схемы <span class="series"></span> &nbsp;
 <script src="ed-cab.js?v=ed431r2"></script>
 <script src="guide.js?v=ed431r2"></script>
 <script src="model.js?v=ed431r2"></script>
+<script src="portal.js?v=portal1"></script>
 </body></html>
